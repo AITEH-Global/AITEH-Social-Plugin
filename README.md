@@ -38,6 +38,8 @@ plugins/aiteh-social/
   .claude-plugin/plugin.json           manifestul pluginului (numele, versiunea, linkurile)
   .claude-plugin/icon.png              iconița din directorul Anthropic (1024 px)
   .mcp.json                            conectorul AITEH Social (HTTP, adresă fixă)
+  README.md                            descrierea din directorul Anthropic, cu tot ce rulează, trimite și descarcă pluginul
+  LICENSE                              licența proprietară (fonturile rămân sub OFL)
   skills/social-media-video/           SKILL.md, scripts/assemble_video.py, assets/fonts (fontul standard, OFL)
   skills/social-media-carusel/         SKILL.md, scripts/render_carousel.py, assets/fonts, examples/
   skills/social-media-publicare/       SKILL.md

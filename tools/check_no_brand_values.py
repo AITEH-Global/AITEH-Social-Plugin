@@ -40,9 +40,9 @@ FORBIDDEN_TERMS = [
 ]
 # Numele produsului poate apărea ca „AITEH Social”, „aiteh-social” sau „AITEH_SOCIAL”.
 AITEH_OUTSIDE_PRODUCT_NAME = re.compile(r"AITEH(?![ _-]Social)", re.IGNORECASE)
-# Metadatele pluginului și adresa conectorului sunt ale furnizorului (AITEH), nu ale unui brand client:
-# aici se verifică doar culorile.
-VENDOR_FILES = {os.path.join(".claude-plugin", "plugin.json"), ".mcp.json"}
+# Metadatele pluginului, adresa conectorului și README-ul listării din directorul Anthropic (linkuri,
+# contact) sunt ale furnizorului (AITEH), nu ale unui brand client: aici se verifică doar culorile.
+VENDOR_FILES = {os.path.join(".claude-plugin", "plugin.json"), ".mcp.json", "README.md"}
 
 
 def iter_text_files(base):

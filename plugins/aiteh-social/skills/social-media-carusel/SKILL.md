@@ -27,7 +27,7 @@ Lucrezi pentru orice brand din aplicația AITEH Social. **Tot ce ține de brand*
 
 ### Fișierele din profil (logo, fonturi)
 
-O referință de fișier din profil arată așa: `{ "storage": "<furnizorul stocării>", "fileId": "…", "name": "logo.png" }`: fișierul stă în stocarea legată a contului clientului, iar aplicația ține doar referința. Câmpul e `null` sau lipsește când nu are fișier. Ca să ai fișierul pe disc:
+O referință de fișier din profil arată așa: `{ "storage": "<furnizorul stocării>", "fileId": "…", "name": "logo.png" }`: fișierul stă în stocarea legată a contului clientului (Google Drive sau SharePoint), iar aplicația ține doar referința. `storage` e id-ul furnizorului, ca text (`google_drive`, `sharepoint`); nu presupui un anumit furnizor și nici nu ai nevoie de el: linkul de descărcare îl dă aplicația, oricare ar fi stocarea. Câmpul e `null` sau lipsește când nu are fișier. Ca să ai fișierul pe disc:
 
 1. Apelezi `get_brand_profile_file_url` cu `brandId` și `field`: `visualIdentity.logo`, `visualIdentity.fonts.heading` sau `visualIdentity.fonts.body`. Primești `url`, `expiresAt`, `name` și `contentType`.
 2. Descarci fișierul **imediat**, cu un GET simplu, fără autentificare, în folderul de lucru, de exemplu `curl -fsSL -o "logo.png" "<url>"`, și dai scriptului calea fișierului descărcat. Linkul e valabil 5 minute: dacă a expirat (sau descărcarea dă 404), ceri altul cu aceeași unealtă. Nu păstrezi linkul și nu-l scrii în fișe.

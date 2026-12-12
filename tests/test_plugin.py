@@ -30,9 +30,12 @@ KNOWN_TOOLS = {
 }
 # Skill-urile care folosesc fișierele din profil (logo, fonturi, outro).
 FILE_SKILLS = ["social-media-video", "social-media-carusel"]
-# Stocarea e generică (contractul P10, 12.12 (2)): skill-urile spun „stocarea legată a contului”,
-# nu numesc un furnizor anume.
-STORAGE_PROVIDER_NAMES = re.compile(r"onedrive|one drive|google drive|gdrive|sharepoint|dropbox", re.IGNORECASE)
+# Stocarea e generică (contractul P10, 12.12 (2)): `storage` e id-ul furnizorului cum îl dă aplicația
+# (`list_files`, din AITEH Accounts): azi `google_drive` sau `sharepoint`, iar `local` doar în dezvoltare.
+# Skill-urile nu folosesc id-uri inventate și nu presupun un singur furnizor.
+REAL_STORAGE_IDS = {"google_drive", "sharepoint", "local"}
+INVENTED_STORAGE_IDS = re.compile(r"\bgdrive\b|\bg_drive\b|\bgoogledrive\b|onedrive|one drive|dropbox", re.IGNORECASE)
+STORAGE_ID_CANDIDATES = re.compile(r"`(google_drive|sharepoint|local|gdrive|onedrive|drive|g_drive|googledrive)`")
 TOOL_LIKE = re.compile(r"`((?:list|get|open|register|schedule|reschedule|cancel|retry|abandon|confirm|save)_[a-z_]+)`")
 
 
@@ -132,9 +135,28 @@ class SkillTests(unittest.TestCase):
                      "subscription.inactive", "storage.unavailable", "`expected`", "reîntrebi"):
             self.assertIn(code, text, code)
 
-    def test_skills_do_not_name_a_storage_provider(self):
+    def test_skills_use_only_real_storage_ids(self):
+        files = [os.path.join(ROOT, "README.md")]
+        for dirpath, _, names in os.walk(PLUGIN):
+            files += [os.path.join(dirpath, n) for n in names if n.endswith((".md", ".json", ".py"))]
+        for path in files:
+            text = read(path)
+            self.assertIsNone(INVENTED_STORAGE_IDS.search(text), os.path.relpath(path, ROOT))
+            self.assertEqual(set(STORAGE_ID_CANDIDATES.findall(text)) - REAL_STORAGE_IDS, set(),
+                             os.path.relpath(path, ROOT))
+
+    def test_skills_naming_a_storage_name_both_providers(self):
         for name in SKILL_NAMES:
-            self.assertIsNone(STORAGE_PROVIDER_NAMES.search(read(SKILLS, name, "SKILL.md")), name)
+            text = read(SKILLS, name, "SKILL.md")
+            if "Google Drive" in text or "SharePoint" in text:
+                self.assertIn("Google Drive sau SharePoint", text, name)
+
+    def test_interview_reads_the_storage_id_from_list_files(self):
+        text = read(SKILLS, INTERVIEW_SKILL, "SKILL.md")
+        self.assertIn("`storage` e câmpul `storage` din răspunsul `list_files`", text)
+        for needed in ("`google_drive`", "`sharepoint`", "nu presupui că stocarea e Google Drive"):
+            self.assertIn(needed, text, needed)
+        self.assertNotIn("întrebi pe client ce serviciu de stocare", text)
 
     def test_colors_are_read_by_role(self):
         for name in FILE_SKILLS:

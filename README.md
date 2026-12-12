@@ -14,7 +14,7 @@ Un singur plugin pentru toți clienții. Pluginul nu conține nicio valoare de b
 | `social-media-analist`   | Raportul săptămânal din rezultatele postărilor, trecerea prin conturile de reper și ideile pentru săptămâna următoare                                                                                          | `list_brands`, `get_brand_profile`, `get_post_analytics`, `get_best_posting_times`, `list_posts`                                                                                                                                                                                              |
 | `interviu-profil-brand`  | Interviul profilului brandului: întreabă clientul, pe grupe și cu exemple, doar ce lipsește din profil (întâi câmpurile minime) sau ce vrea să schimbe, îi arată rezumatul și salvează grupa după confirmare; logo-ul, fonturile și outro-ul le alege din stocarea legată a contului; interviul întrerupt se reia de unde a rămas | `list_brands`, `get_brand_profile`, `save_brand_profile_group`, `get_brand_profile_file_url`, `list_files`, `open_file_upload` |
 
-Fișierele din profil (logo, fonturi, outro) stau în stocarea legată a contului clientului; profilul ține doar referința `{ storage, fileId, name }`. Agentul cere un link de descărcare cu `get_brand_profile_file_url` (un GET fără autentificare, valabil 5 minute), descarcă fișierul imediat în mediul de lucru și dă calea scripturilor. Doar când unealta dă eroare îi cere omului fișierul (iar la stocarea nelegată îi dă linkul de conectare, `connectUrl`).
+Fișierele din profil (logo, fonturi, outro) stau în stocarea legată a contului clientului (Google Drive sau SharePoint); profilul ține doar referința `{ storage, fileId, name }`, unde `storage` e id-ul furnizorului ca text (`google_drive`, `sharepoint`), luat de interviu din câmpul `storage` al răspunsului `list_files`. Agentul cere un link de descărcare cu `get_brand_profile_file_url` (un GET fără autentificare, valabil 5 minute), descarcă fișierul imediat în mediul de lucru și dă calea scripturilor. Doar când unealta dă eroare îi cere omului fișierul (iar la stocarea nelegată îi dă linkul de conectare, `connectUrl`).
 
 Culorile se citesc după rol (`primary`, `secondary`, `accent`, `text`), textele pe fiecare rețea se scriu în limba din `textsAndTone.languageByNetwork` (altfel `language`), iar pilonii de conținut (`textsAndTone.contentPillars`) dau ideile și etichetarea postărilor în raportul analistului.
 
@@ -108,7 +108,7 @@ python3 tools/check_no_brand_values.py
 
 - `tests/test_assemble_video.py`: stilul brandului e obligatoriu și validat, culorile și fontul din ASS vin din stil, stilul tăieturilor din profil (`natural`/`dynamic`, `fewer`/`more`), plus un montaj real pe un clip sintetic: logo-ul și outro-ul din profil apar în clip, iar fără ele nu se adaugă nimic.
 - `tests/test_render_carousel.py`: fundalul, logo-ul și fonturile vin din stil, alt brand dă alt aspect, diacriticele există în fontul standard, specificația incompletă e refuzată.
-- `tests/test_plugin.py`: structura marketplace-ului și a pluginului, frontmatter-ul skill-urilor, doar unelte MCP cunoscute, fișierele din profil prin `get_brand_profile_file_url`, fără nume de furnizor de stocare, culorile pe rol, limba pe rețea și pilonii, trimiterea la interviu când profilul e incomplet, interviul (doar ce lipsește, câmpurile minime întâi, grupa întreagă la salvare, starea în profil, fișiere reale din stocare, erorile de validare), fără liniuțe lungi sau medii în texte, fără valori de brand (și un test că verificarea chiar le prinde).
+- `tests/test_plugin.py`: structura marketplace-ului și a pluginului, frontmatter-ul skill-urilor, doar unelte MCP cunoscute, fișierele din profil prin `get_brand_profile_file_url`, doar id-urile reale ale furnizorului de stocare (`google_drive`, `sharepoint`, `local` în dezvoltare) și `storage` luat din `list_files`, culorile pe rol, limba pe rețea și pilonii, trimiterea la interviu când profilul e incomplet, interviul (doar ce lipsește, câmpurile minime întâi, grupa întreagă la salvare, starea în profil, fișiere reale din stocare, erorile de validare), fără liniuțe lungi sau medii în texte, fără valori de brand (și un test că verificarea chiar le prinde).
 
 `tools/check_no_brand_values.py` caută în plugin coduri de culoare (hex, ASS, tupluri RGB colorate), nume și date ale unui client anume, „AITEH” în afara numelui produsului și orice referire la Metricool. Se rulează înainte de fiecare versiune.
 
@@ -125,6 +125,12 @@ python3 tools/check_no_brand_values.py
 - Profilul brandului nu ține de plugin: o schimbare de culori, logo sau ton se face în aplicație și se vede de la următoarea rulare a unui agent, fără versiune nouă.
 
 ## Schimbări
+
+### 0.2.1
+
+- Id-urile furnizorului de stocare sunt cele reale, cum le dă aplicația (din AITEH Accounts): `google_drive` și `sharepoint` (`local` doar în dezvoltare), nu un id inventat.
+- Interviul ia `storage` pentru referința de fișier din câmpul `storage` al răspunsului `list_files`; nu mai întreabă clientul și nu presupune Google Drive.
+- Agenții video și carusele spun că stocarea poate fi Google Drive sau SharePoint și nu depind de furnizor: fișierele vin prin `get_brand_profile_file_url`.
 
 ### 0.2.0
 

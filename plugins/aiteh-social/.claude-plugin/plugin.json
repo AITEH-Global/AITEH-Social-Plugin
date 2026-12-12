@@ -1,7 +1,7 @@
 {
   "name": "aiteh-social",
   "displayName": "AITEH Social",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Agenții de social media ai aplicației AITEH Social: video, carusele, publicare și analist, plus interviul care completează profilul brandului. Fiecare agent citește profilul brandului ales prin conectorul AITEH Social și lucrează după el.",
   "author": {
     "name": "AITEH"

@@ -20,8 +20,13 @@ KNOWN_TOOLS = {
     "list_brands", "list_social_connections", "open_file_upload", "register_content", "list_library_items",
     "list_files", "schedule_post", "reschedule_post", "cancel_post", "list_posts", "retry_post_target",
     "abandon_post_target", "confirm_post_target_published", "get_post_analytics", "get_best_posting_times",
-    "list_content_awaiting_approval", "get_brand_profile", "save_brand_profile_group",
+    "list_content_awaiting_approval", "get_brand_profile", "save_brand_profile_group", "get_brand_profile_file_url",
 }
+# Skill-urile care folosesc fișierele din profil (logo, fonturi, outro).
+FILE_SKILLS = ["social-media-video", "social-media-carusel"]
+# Stocarea e generică (contractul P10, 12.12 (2)): skill-urile spun „stocarea legată a contului”,
+# nu numesc un furnizor anume.
+STORAGE_PROVIDER_NAMES = re.compile(r"onedrive|one drive|google drive|gdrive|sharepoint|dropbox", re.IGNORECASE)
 TOOL_LIKE = re.compile(r"`((?:list|get|open|register|schedule|reschedule|cancel|retry|abandon|confirm|save)_[a-z_]+)`")
 
 
@@ -75,6 +80,31 @@ class SkillTests(unittest.TestCase):
         for name in SKILL_NAMES:
             used = set(TOOL_LIKE.findall(read(SKILLS, name, "SKILL.md")))
             self.assertEqual(used - KNOWN_TOOLS, set(), name)
+
+    def test_profile_files_come_from_the_download_link_tool(self):
+        for name in FILE_SKILLS:
+            text = read(SKILLS, name, "SKILL.md")
+            self.assertIn("`get_brand_profile_file_url`", text, name)
+            self.assertIn("5 minute", text, name)
+            for code in ("brand_profile.file_not_set", "storage.not_connected", "storage.reconnect_required",
+                         "storage.not_found", "storage.unavailable", "connectUrl"):
+                self.assertIn(code, text, f"{name}: {code}")
+
+    def test_skills_do_not_name_a_storage_provider(self):
+        for name in SKILL_NAMES:
+            self.assertIsNone(STORAGE_PROVIDER_NAMES.search(read(SKILLS, name, "SKILL.md")), name)
+
+    def test_colors_are_read_by_role(self):
+        for name in FILE_SKILLS:
+            text = read(SKILLS, name, "SKILL.md")
+            for role in ("primary", "secondary", "accent", "text"):
+                self.assertIn(f"`role: {role}`", text, f"{name}: {role}")
+
+    def test_texts_follow_the_language_of_each_network_and_the_pillars(self):
+        for name in SKILL_NAMES:
+            self.assertIn("languageByNetwork", read(SKILLS, name, "SKILL.md"), name)
+        for name in ("social-media-video", "social-media-carusel", "social-media-analist"):
+            self.assertIn("contentPillars", read(SKILLS, name, "SKILL.md"), name)
 
     def test_no_em_or_en_dashes_in_texts_for_people(self):
         files = [os.path.join(ROOT, "README.md")]

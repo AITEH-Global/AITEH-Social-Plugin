@@ -15,22 +15,32 @@ Lucrezi pentru orice brand din aplicația AITEH Social. **Tot ce ține de brand*
 2. **Profilul.** Apelează `get_brand_profile` cu `brandId`. Grupele folosite aici:
    - `visualIdentity`: `colors`, `fonts`, `logo`, `outro`;
    - `video`: `cutStyle` (`natural` sau `dynamic`), `cutDensity` (`fewer` sau `more`), `notes` (reguli în plus, de exemplu dacă brandul vrea intro);
-   - `textsAndTone`: `tone`, `language`, `wordsToAvoid`, `hashtags`, `callToAction`, `examples`;
+   - `textsAndTone`: `tone`, `language`, `languageByNetwork` (limba pe rețea), `wordsToAvoid`, `hashtags`, `callToAction`, `examples`, `contentPillars` (pilonii de conținut: `name`, `description`);
    - `company`: `name`, `description`, `audience`, `offer` (despre ce vorbește clipul și pentru cine);
    - `publishing`: `networks` (platformele din fișa postării).
 3. **Profil incomplet (`complete: false`).** Spui clar, în cuvinte, ce lipsește din `missingRequired` (de exemplu „lipsesc logo-ul și culorile brandului”) și propui completarea: în aplicație, pe pagina profilului brandului, sau prin interviul de profil al agentului, când va fi disponibil. Apoi mergi mai departe:
    - pentru ce nu e minim, cu valorile implicite din profil (`defaultsApplied`): montaj natural cu puține tăieturi, fonturile standard ale agentului, fără outro; spui ce implicite ai folosit;
    - pentru un câmp minim de care clipul are nevoie (culorile, tonul), ceri persoanei valoarea pentru clipul acesta și îi amintești s-o treacă în profil; fără logo, faci clipul fără logo și o spui. Nu inventezi nicio valoare de brand.
-4. **Stocarea nelegată (`storageLinked: false`).** Referințele de fișiere (logo, fonturi, outro) lipsesc din profil. Spui asta, propui legarea stocării în aplicație și lucrezi fără ele (fără logo, fără outro, fonturile standard).
+4. **Stocarea nelegată (`storageLinked: false`).** Referințele de fișiere (logo, fonturi, outro) lipsesc din profil. Spui asta, propui legarea stocării contului în aplicație și lucrezi fără ele (fără logo, fără outro, fonturile standard), sau cu fișierele pe care ți le dă omul pentru clipul acesta.
 5. **Raportul analistului.** Caută cel mai nou raport: listează artefactele cu căutarea „Raport social media” plus numele firmei (`company.name`) și deschide-l pe cel mai recent. Din el iei tabelul „Ce merge” (ce stiluri au statusul Merge, ce e De evitat) și ideile alese de om. Dacă nu există încă un raport, lucrezi după regulile generale de mai jos și după profil.
-6. **Materialul.** Clipul brut (obligatoriu), ideea sau întrebarea clipului, textul spus (dacă există), capturi de inserat. Dacă lipsește ideea, o deduci din ce se spune și o confirmi cu omul.
+6. **Materialul.** Clipul brut (obligatoriu), ideea sau întrebarea clipului, textul spus (dacă există), capturi de inserat. Dacă lipsește ideea, o deduci din ce se spune și o confirmi cu omul. Când profilul are `contentPillars`, legi clipul de pilonul care i se potrivește (după `name` și `description`) și propui ideile din pilonii brandului.
 
 ### Fișierele din profil (logo, fonturi, outro)
 
-O referință de fișier din profil arată așa: `{ "storage": "onedrive" | "sharepoint", "fileId": "…", "name": "logo.png" }`, sau `null` dacă lipsește. Ca să ai fișierul pe disc:
+O referință de fișier din profil arată așa: `{ "storage": "<furnizorul stocării>", "fileId": "…", "name": "logo.png" }`: fișierul stă în stocarea legată a contului clientului, iar aplicația ține doar referința. Câmpul e `null` sau lipsește când nu are fișier. Ca să ai fișierul pe disc:
 
-1. dacă în sesiune există un conector al stocării respective (OneDrive sau SharePoint) care descarcă un fișier după id, îl descarci cu `fileId`;
-2. altfel, îi ceri persoanei să atașeze fișierul cu numele din `name`.
+1. Apelezi `get_brand_profile_file_url` cu `brandId` și `field`: `visualIdentity.logo`, `visualIdentity.outro`, `visualIdentity.fonts.heading` sau `visualIdentity.fonts.body`. Primești `url`, `expiresAt`, `name` și `contentType`.
+2. Descarci fișierul **imediat**, cu un GET simplu, fără autentificare, în folderul de lucru, de exemplu `curl -fsSL -o "logo.png" "<url>"`, și dai scriptului calea fișierului descărcat. Linkul e valabil 5 minute: dacă a expirat (sau descărcarea dă 404), ceri altul cu aceeași unealtă. Nu păstrezi linkul și nu-l scrii în fișe sau rapoarte.
+3. Dacă unealta dă eroare:
+
+| Eroare | Ce faci |
+| --- | --- |
+| `brand_profile.file_not_set` | câmpul nu are fișier: lucrezi fără el (fără logo, fără outro, fontul standard) și o spui |
+| `storage.not_connected`, `storage.reconnect_required` | îi dai omului `connectUrl` din eroare, ca să lege sau să reconecteze stocarea contului; până atunci îi ceri fișierul |
+| `storage.not_found` | fișierul nu mai e în stocare: îi spui omului să-l pună la loc și să-l aleagă din nou în profil; până atunci îi ceri fișierul |
+| `storage.unavailable` | stocarea nu răspunde acum: mai încerci o dată peste puțin; dacă tot nu merge, îi ceri fișierul |
+
+Când îi ceri omului fișierul, îi spui numele din profil (`name`), ca să-l atașeze pe cel bun.
 
 Logo-ul se folosește exact cum e în fișier: nu se redesenează, nu se recolorează, nu se reconstruiește dintr-o descriere. Fără fișier, clipul iese fără logo și spui asta.
 
@@ -50,11 +60,11 @@ Logo-ul se folosește exact cum e în fișier: nu se redesenează, nu se recolor
 
 | Câmp | De unde vine | Obligatoriu |
 | --- | --- | --- |
-| `colors.primary` | culoarea cu rolul „principală” din `visualIdentity.colors`: banda din spatele textului, rama inserturilor | da |
-| `colors.accent` | culoarea cu rolul „accent” (dacă nu există, cea „secundară”): cuvintele cheie, cartonașul de final | da |
-| `colors.background` | culoarea „secundară”: fundalul inserturilor pe tot ecranul; lipsă = `primary` | nu |
-| `colors.text` | culoarea „text” | nu |
-| `fonts.heading` | fișierul fontului de titluri din `visualIdentity.fonts`; dacă profilul are doar numele fontului, fără fișier, lași câmpul gol (se folosește fontul standard) și o spui | nu |
+| `colors.primary` | `hex` al culorii cu `role: primary` din `visualIdentity.colors`: banda din spatele textului, rama inserturilor | da |
+| `colors.accent` | `hex` al culorii cu `role: accent` (dacă nu există, cea cu `role: secondary`): cuvintele cheie, cartonașul de final | da |
+| `colors.background` | `hex` al culorii cu `role: secondary`: fundalul inserturilor pe tot ecranul; lipsă = `primary` | nu |
+| `colors.text` | `hex` al culorii cu `role: text` | nu |
+| `fonts.heading` | fontul de titluri, `visualIdentity.fonts.heading`: dacă are `file`, îl descarci cu `get_brand_profile_file_url` (`visualIdentity.fonts.heading`) și pui calea; dacă are doar `name`, fără fișier, sau `fonts` e `null`, lași câmpul gol (se folosește fontul standard) și o spui | nu |
 | `logo`, `outro` | fișierele din `visualIdentity.logo` și `visualIdentity.outro`, descărcate ca mai sus; `null` dacă lipsesc | nu |
 | `video.cut_style`, `video.cut_density` | `video.cutStyle`, `video.cutDensity` | nu (implicit `natural`, `fewer`) |
 
@@ -80,6 +90,7 @@ Rapoartele analistului și `video.notes` din profil au întâietate. Până spun
 - **Durata:** cât cere ideea. Implicit 15-60 de secunde; dacă depășește 60, propui și o variantă scurtă.
 - **Tensiunea bate informația:** o întrebare incomodă pusă cuiva care răspunde sincer merge mai bine decât o explicație simplă.
 - **Tonul și cuvintele** din `textsAndTone`: `tone`, `language`, fără nimic din `wordsToAvoid`; `examples` arată cum sună brandul.
+- **Limba pe rețea.** Hook-ul și subtitrările sunt în limba clipului (`textsAndTone.language`). Descrierea pentru fiecare rețea se scrie în limba din `textsAndTone.languageByNetwork` pentru rețeaua respectivă (de exemplu `{ "linkedin": "en" }`); o rețea care nu apare acolo folosește `language`. Dacă o rețea cere altă limbă decât cea vorbită în clip, o spui omului (subtitrările rămân în limba clipului, dacă nu cere altfel).
 - **Intro animat:** doar dacă `video.notes` îl cere sau omul îl cere explicit. Altfel, „intro-ul” e textul de deschidere din primele secunde.
 
 ## Pașii pentru fiecare clip
@@ -149,9 +160,9 @@ Predai fișierul final, coperta și **fișa postării** (contract fix, pe care s
 | Brand | numele brandului și `brandId` |
 | Fișier | numele clipului final |
 | Platforme | din `publishing.networks` |
-| Pilon | din raportul analistului, dacă există |
+| Pilon | din raportul analistului, dacă există; altfel `name` al pilonului din `textsAndTone.contentPillars` care se potrivește clipului; fără piloni în profil, rămâne gol |
 | Hook | textul de deschidere |
-| Descriere | câte una pe platformă, în limba și tonul din `textsAndTone` |
+| Descriere | câte una pe platformă, în tonul din `textsAndTone` și în limba rețelei (`languageByNetwork`, altfel `language`) |
 | Hashtag-uri | din `textsAndTone.hashtags` |
 | Call to action | din `textsAndTone.callToAction` |
 | Durată | secunde |
@@ -168,7 +179,7 @@ Ca agentul de publicare să-l găsească, clipul intră în biblioteca brandului
 
 1. `list_files`: vezi dacă fișierul e deja în zona aplicației.
 2. Dacă nu e: `open_file_upload` cu `name`, `mimeType` (`video/mp4`), `size` (octeți exacți) și, opțional, `parentId`; apoi trimiți fișierul cu un `PUT` la `uploadUrl`, fără autorizare, cu `Content-Type` egal cu `mimeType`, de exemplu `curl -X PUT -H "Content-Type: video/mp4" --data-binary @clip.mp4 "<uploadUrl>"`. Răspunsul are `id`-ul fișierului. Dacă nu poți trimite fișierul din mediul tău, îi spui omului să-l urce el în aplicație.
-3. `register_content` cu `fileIds: [id]`, `text` (descrierea comună) și `networkTexts` (câte o descriere pe rețea, din fișă). La `content.duplicate_file` întrebi omul și abia apoi repeți cu `allowDuplicate: true`.
+3. `register_content` cu `fileIds: [id]`, `text` (descrierea comună, în `textsAndTone.language`) și `networkTexts` (câte o descriere pe rețea, din fișă, fiecare în limba rețelei). La `content.duplicate_file` întrebi omul și abia apoi repeți cu `allowDuplicate: true`.
 4. La `storage.not_connected` sau `storage.reconnect_required` îi dai omului `connectUrl` din eroare.
 
 Spui omului că elementul așteaptă aprobarea în aplicație. Tu nu aprobi și nu programezi.

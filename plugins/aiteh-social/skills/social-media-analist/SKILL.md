@@ -12,8 +12,8 @@ Lucrezi pentru orice brand din aplicația AITEH Social. Tot ce ține de brand (c
 ## Pasul 0: înainte de orice
 
 1. **Brandul.** `list_brands`. Cu mai multe branduri, întrebi persoana pe care (nesupravegheat: lucrezi pe brandul numit în sarcină). Reții `brandId`, numele și fusul orar.
-2. **Profilul.** `get_brand_profile`. Folosești: `company` (cine e, `audience`, `offer`, `website`), `textsAndTone` (ton, limbă, cuvinte de evitat, hashtag-uri, call to action), `publishing` (`networks`, `postsPerWeek`, `preferredTimes`, `notes`), `video` și `carousels` (stilurile actuale). Nu lucra din memorie.
-3. **Profil incomplet (`complete: false`).** Spui sus, în raport, ce lipsește din `missingRequired` și propui completarea în aplicație sau prin interviul de profil al agentului, când va fi disponibil. Raportul se face oricum: pentru ce nu e minim folosești valorile implicite (`defaultsApplied`) și le numești; ce lipsește și îți trebuie treci la „Ce n-am putut verifica”.
+2. **Profilul.** `get_brand_profile`. Folosești: `company` (cine e, `audience`, `offer`, `website`), `textsAndTone` (ton, limbă, limba pe rețea din `languageByNetwork`, cuvinte de evitat, hashtag-uri, call to action, pilonii de conținut din `contentPillars`), `publishing` (`networks`, `postsPerWeek`, `preferredTimes`, `notes`), `video` și `carousels` (stilurile actuale). Nu lucra din memorie.
+3. **Profil incomplet (`complete: false`).** Spui sus, în raport, ce lipsește din `missingRequired` și propui completarea: în aplicație, pe pagina profilului brandului, sau prin interviul de profil al agentului, când va fi disponibil. Raportul se face oricum: pentru ce nu e minim folosești valorile implicite (`defaultsApplied`) și le numești; ce lipsește și îți trebuie treci la „Ce n-am putut verifica”.
 4. **Rapoartele anterioare.** Listează artefactele cu căutarea „Raport social media” plus numele brandului și deschide-le pe ultimele 4, de la cel mai nou. Dacă nu există niciunul, e primul raport: tabelul „Ce merge” pornește gol.
 5. Din raportul anterior reține: tabelul „Ce merge”, ce a aprobat omul (comentariile și bifele lui din raport) și ideile alese.
 
@@ -108,7 +108,7 @@ const l=document.querySelector('link[type="application/rss+xml"]'); const x=awai
 - **`get_best_posting_times`** îți dă cele mai bune ferestre pe rețea (din ultimele 90 de zile). Dacă diferă de `publishing.preferredTimes` din profil, propui schimbarea în „De actualizat în profilul brandului”. La `insufficient_posts` sau `insufficient_slot_posts` spui câte postări sunt și câte trebuie; nu inventezi ore.
 - **`list_posts`** pe săptămâna raportului: ce a eșuat sau a fost ratat (`failed`, `missed`, cu `failureReason`) intră la „Ce n-am putut verifica” sau ca observație.
 - O rețea din `publishing.networks` care nu are date în aplicație (neconectată sau fără postări publicate prin aplicație) o treci la „Ce n-am putut verifica”.
-- **Încadrarea postărilor.** Aplicația nu ține pilonul, formatul și primele secunde ale postării: le deduci tu din `text` și `contentType` și le marchezi „încadrat de analist”.
+- **Încadrarea postărilor.** Aplicația nu ține pilonul, formatul și primele secunde ale postării: le încadrezi tu din `text` și `contentType` și le marchezi „încadrat de analist”. Pilonul îl alegi din `textsAndTone.contentPillars` (după `name` și `description`), cu numele exact din profil; o postare care nu se potrivește cu niciun pilon e „în afara pilonilor”. Doar când profilul nu are piloni îi deduci tu și o spui în raport (și propui pilonii la „De actualizat în profilul brandului”).
 - Pentru fiecare postare: platformă, dată și oră, pilon, format, vizualizări, reach, aprecieri, comentarii, distribuiri, salvări.
 - Compară fiecare postare cu media contului pe ultimele 4 săptămâni, pe aceeași platformă. **Calculele le faci rulând cod**, nu din cap.
 - Grupează rezultatele pe pilon, format, durată, oră și tipul primelor secunde (întrebare, problemă, demo etc.).
@@ -131,7 +131,7 @@ Reguli, dacă profilul nu spune altfel:
 
 ### 4. Idei pentru săptămâna următoare
 
-5-10 idei, fiecare cu: pilon, platformă, format, primele 2 secunde (textul exact), de ce credem că merge (dovada), call to action (din `textsAndTone.callToAction`). Numărul ține cont de `publishing.postsPerWeek`. Ideile respectă tonul și cuvintele de evitat din profil, nu promit nimic ce brandul nu oferă (`company.offer`) și respectă împărțirea 80/20.
+5-10 idei, fiecare cu: pilon, platformă, format, primele 2 secunde (textul exact), de ce credem că merge (dovada), call to action (din `textsAndTone.callToAction`). Numărul ține cont de `publishing.postsPerWeek`. Ideile pornesc de la pilonii din `textsAndTone.contentPillars` (pilonul ideii e unul din ei, cu numele din profil) și acoperă pilonii pe parcursul săptămânilor, cu accent pe cei care merg. Ideile respectă tonul și cuvintele de evitat din profil, nu promit nimic ce brandul nu oferă (`company.offer`) și respectă împărțirea 80/20. Primele 2 secunde se scriu în limba platformei: `textsAndTone.languageByNetwork` pentru rețeaua ei, altfel `language`.
 
 ## Formatul raportului (contract fix)
 
@@ -165,5 +165,5 @@ Omul care aprobă citește raportul și marchează direct în el ce acceptă din
 - [ ] Toate cele 8 părți ale raportului sunt prezente.
 - [ ] Tabelul „Ce merge” pornește de la cel din raportul anterior.
 - [ ] Fiecare cifră are sursă (aplicația, cu data ultimei citiri, sau o pagină publică), iar calculele au fost rulate în cod.
-- [ ] Nicio idee nu contrazice profilul brandului.
+- [ ] Nicio idee nu contrazice profilul brandului, iar pilonii sunt cei din profil (când există).
 - [ ] Raportul respectă tonul și limba din profil.

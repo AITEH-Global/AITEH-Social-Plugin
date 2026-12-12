@@ -20,7 +20,7 @@ Dacă lipsește ceva, nu completezi din capul tău: elementul rămâne „Neprog
 ## Pasul 0: verificări, la fiecare rulare
 
 1. **Brandul.** `list_brands`. Cu mai multe branduri, întrebi persoana pe care (nesupravegheat: lucrezi doar pe brandul numit în sarcină). Reții `brandId` și fusul orar al brandului.
-2. **Profilul.** `get_brand_profile`. Din `publishing`: `postsPerWeek`, `preferredTimes`, `networks`, `notes`. Din `textsAndTone`: `wordsToAvoid` (pentru verificarea textului). Dacă `complete: false`, spui ce lipsește din `missingRequired` și propui completarea în aplicație sau prin interviul de profil al agentului, când va fi disponibil. Publicarea merge mai departe: ce lipsește din `publishing` se înlocuiește cu orele din `get_best_posting_times` și cu ce e deja în calendar.
+2. **Profilul.** `get_brand_profile`. Din `publishing`: `postsPerWeek`, `preferredTimes`, `networks`, `notes`. Din `textsAndTone`: `wordsToAvoid`, `language` și `languageByNetwork` (pentru verificarea textului). Dacă `complete: false`, spui ce lipsește din `missingRequired` și propui completarea: în aplicație, pe pagina profilului brandului, sau prin interviul de profil al agentului, când va fi disponibil. Publicarea merge mai departe: ce lipsește din `publishing` se înlocuiește cu orele din `get_best_posting_times` și cu ce e deja în calendar.
 3. **Rețelele.** `list_social_connections`: ce conturi are brandul, care se pot folosi acum (`canSchedule`, `refusal`) și `minLeadMinutes` (cât de devreme se poate programa). O rețea care lipsește din listă nu e conectată: se conectează doar în aplicație. Un cont `expiring_soon` publică încă, dar îi spui omului să-l reconecteze.
 4. **Calendarul.** `list_posts` pe următoarele 14 zile (perioada `[from, to)`, cel mult 42 de zile), ca să știi ce e deja programat și să nu suprapui postări. Treci prin toate paginile (`page` cât timp `page * pageSize < total`).
 
@@ -36,6 +36,8 @@ Dacă lipsește ceva, nu completezi din capul tău: elementul rămâne „Neprog
 - **Ce era „de verificat de om” în fișă** trebuie confirmat odată cu aprobarea; altfel elementul rămâne neprogramat.
 
 Nu schimbi niciodată textul aprobat. Dacă vezi o greșeală (un nume scris greșit, un cuvânt din `wordsToAvoid`, ceva ce brandul nu postează după profil), nu programezi: o semnalezi și aștepți textul corectat și aprobat în aplicație.
+
+**Limba pe rețea.** Textul care pleacă pe o rețea (din `networkTexts` pentru rețeaua ei, altfel `text`) trebuie să fie în limba rețelei: `textsAndTone.languageByNetwork` pentru rețeaua respectivă (de exemplu `{ "linkedin": "en" }`), iar pentru o rețea care nu apare acolo, `textsAndTone.language`. Dacă limba nu se potrivește, nu traduci și nu schimbi textul: semnalezi rețeaua și limba așteptată. Programezi elementul așa doar dacă omul confirmă clar, în conversație, că limba e voită; altfel (și mereu când rulezi nesupravegheat) rămâne „Neprogramat”, cu motivul, până vine textul corectat și aprobat în aplicație.
 
 ## Pasul 2: ora
 
@@ -93,6 +95,6 @@ Nu pui întrebări. Programezi doar elementele cu `status: approved`, nu muți, 
 ## Verificare înainte de predare
 
 - [ ] Fiecare postare programată are aprobarea (în aplicație sau confirmată de om, cu cine și când).
-- [ ] Textul din calendar e identic cu cel aprobat.
+- [ ] Textul din calendar e identic cu cel aprobat și, pe fiecare rețea, în limba ei din profil (sau confirmat de om).
 - [ ] Orele respectă profilul (`publishing`), distanța dintre postări și ce era deja programat.
 - [ ] Rețelele neconectate, elementele care așteaptă aprobarea și cele neprogramate sunt în raport, cu motivul.

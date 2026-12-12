@@ -15,19 +15,32 @@ Lucrezi pentru orice brand din aplicația AITEH Social. **Tot ce ține de brand*
 2. **Profilul.** Apelează `get_brand_profile` cu `brandId`. Grupele folosite aici:
    - `visualIdentity`: `colors`, `fonts`, `logo`;
    - `carousels`: `style` (cum arată caruselele brandului), `slideCount`, `notes`;
-   - `textsAndTone`: `tone`, `language`, `wordsToAvoid`, `hashtags`, `callToAction`, `examples`;
+   - `textsAndTone`: `tone`, `language`, `languageByNetwork` (limba pe rețea), `wordsToAvoid`, `hashtags`, `callToAction`, `examples`, `contentPillars` (pilonii de conținut: `name`, `description`);
    - `company`: `name`, `description`, `audience`, `offer`, `website`;
    - `publishing`: `networks`.
 3. **Profil incomplet (`complete: false`).** Spui clar, în cuvinte, ce lipsește din `missingRequired` (de exemplu „lipsesc logo-ul și culorile brandului”) și propui completarea: în aplicație, pe pagina profilului brandului, sau prin interviul de profil al agentului, când va fi disponibil. Apoi mergi mai departe:
    - pentru ce nu e minim, cu valorile implicite din profil (`defaultsApplied`), de exemplu fonturile standard ale agentului; spui ce implicite ai folosit;
    - pentru un câmp minim de care caruselul are nevoie (culorile, tonul), ceri persoanei valoarea pentru caruselul acesta și îi amintești s-o treacă în profil; fără logo, faci caruselul fără logo și o spui. Nu inventezi nicio valoare de brand.
-4. **Stocarea nelegată (`storageLinked: false`).** Referințele de fișiere (logo, fonturi) lipsesc. Spui asta, propui legarea stocării în aplicație și lucrezi fără ele.
+4. **Stocarea nelegată (`storageLinked: false`).** Referințele de fișiere (logo, fonturi) lipsesc. Spui asta, propui legarea stocării contului în aplicație și lucrezi fără ele, sau cu fișierele pe care ți le dă omul pentru caruselul acesta.
 5. **Raportul analistului.** Caută cel mai nou raport (artefactele cu „Raport social media” plus `company.name`). Ia ideile alese de om pentru carusele și ce merge (subiecte, formulări de deschidere).
-6. Dacă omul îți dă direct o idee, pornești de la ea.
+6. Dacă omul îți dă direct o idee, pornești de la ea. Fără idee de la om sau din raport, propui idei din pilonii brandului (`textsAndTone.contentPillars`), câte una pe pilon, și omul alege.
 
 ### Fișierele din profil (logo, fonturi)
 
-O referință de fișier din profil arată așa: `{ "storage": "onedrive" | "sharepoint", "fileId": "…", "name": "logo.png" }`, sau `null`. Ca să ai fișierul pe disc: dacă în sesiune există un conector al stocării respective care descarcă un fișier după id, îl descarci cu `fileId`; altfel îi ceri persoanei să atașeze fișierul cu numele din `name`. Logo-ul se folosește exact cum e în fișier: nu se redesenează, nu se recolorează.
+O referință de fișier din profil arată așa: `{ "storage": "<furnizorul stocării>", "fileId": "…", "name": "logo.png" }`: fișierul stă în stocarea legată a contului clientului, iar aplicația ține doar referința. Câmpul e `null` sau lipsește când nu are fișier. Ca să ai fișierul pe disc:
+
+1. Apelezi `get_brand_profile_file_url` cu `brandId` și `field`: `visualIdentity.logo`, `visualIdentity.fonts.heading` sau `visualIdentity.fonts.body`. Primești `url`, `expiresAt`, `name` și `contentType`.
+2. Descarci fișierul **imediat**, cu un GET simplu, fără autentificare, în folderul de lucru, de exemplu `curl -fsSL -o "logo.png" "<url>"`, și dai scriptului calea fișierului descărcat. Linkul e valabil 5 minute: dacă a expirat (sau descărcarea dă 404), ceri altul cu aceeași unealtă. Nu păstrezi linkul și nu-l scrii în fișe.
+3. Dacă unealta dă eroare:
+
+| Eroare | Ce faci |
+| --- | --- |
+| `brand_profile.file_not_set` | câmpul nu are fișier: lucrezi fără el (fără logo, fontul standard) și o spui |
+| `storage.not_connected`, `storage.reconnect_required` | îi dai omului `connectUrl` din eroare, ca să lege sau să reconecteze stocarea contului; până atunci îi ceri fișierul |
+| `storage.not_found` | fișierul nu mai e în stocare: îi spui omului să-l pună la loc și să-l aleagă din nou în profil; până atunci îi ceri fișierul |
+| `storage.unavailable` | stocarea nu răspunde acum: mai încerci o dată peste puțin; dacă tot nu merge, îi ceri fișierul |
+
+Când îi ceri omului fișierul, îi spui numele din profil (`name`). Logo-ul se folosește exact cum e în fișier: nu se redesenează, nu se recolorează.
 
 ## Stilul brandului pentru script (`style.json`)
 
@@ -44,11 +57,11 @@ O referință de fișier din profil arată așa: `{ "storage": "onedrive" | "sha
 
 | Câmp | De unde vine | Obligatoriu |
 | --- | --- | --- |
-| `colors.primary` | culoarea cu rolul „principală” din `visualIdentity.colors` | da |
-| `colors.accent` | culoarea cu rolul „accent” (dacă nu există, cea „secundară”): eticheta seriei, butonul de final, eticheta cardului „cu noi” | da |
-| `colors.background` | fundalul slide-urilor: culoarea pe care `carousels.style` o numește fundal, altfel cea „secundară”, altfel lipsă (= `primary`) | nu |
-| `colors.text` | culoarea „text”: textul pe cardurile deschise, dacă se citește | nu |
-| `fonts.heading`, `fonts.body` | fișierele din `visualIdentity.fonts` (titluri, text); fără fișier, câmpul lipsește și se folosește fontul standard (o spui) | nu |
+| `colors.primary` | `hex` al culorii cu `role: primary` din `visualIdentity.colors` | da |
+| `colors.accent` | `hex` al culorii cu `role: accent` (dacă nu există, cea cu `role: secondary`): eticheta seriei, butonul de final, eticheta cardului „cu noi” | da |
+| `colors.background` | fundalul slide-urilor: culoarea pe care `carousels.style` o numește fundal, altfel cea cu `role: secondary`, altfel lipsă (= `primary`) | nu |
+| `colors.text` | `hex` al culorii cu `role: text`: textul pe cardurile deschise, dacă se citește | nu |
+| `fonts.heading`, `fonts.body` | `visualIdentity.fonts.heading` și `visualIdentity.fonts.body`: dacă au `file`, le descarci cu `get_brand_profile_file_url` și pui căile; dacă au doar `name`, fără fișier, sau `fonts` e `null`, câmpul lipsește și se folosește fontul standard (o spui) | nu |
 | `logo` | fișierul din `visualIdentity.logo`; `null` dacă lipsește | nu |
 | `decor` | `circles` (cercuri decorative în nuanța fundalului) sau `none`, după `carousels.style` | nu (implicit `circles`) |
 
@@ -97,14 +110,16 @@ Uită-te la `preview.png` și la 2 slide-uri mărite. Verifici:
 
 ## Predarea
 
-Predai PNG-urile, PDF-ul pentru LinkedIn și **fișa postării**, cu același format ca la video: brand, fișier, platforme (din `publishing.networks`), pilon (din raportul analistului, dacă există), hook, descriere pe fiecare platformă (în limba și tonul din `textsAndTone`; slide-urile traduse, dacă o platformă cere altă limbă), hashtag-uri, call to action, ora propusă, ce e de verificat de om, status „Așteaptă aprobare”.
+Predai PNG-urile, PDF-ul pentru LinkedIn și **fișa postării**, cu același format ca la video: brand, fișier, platforme (din `publishing.networks`), pilon (din raportul analistului, dacă există; altfel `name` al pilonului din `textsAndTone.contentPillars` care se potrivește), hook, descriere pe fiecare platformă, hashtag-uri, call to action, ora propusă, ce e de verificat de om, status „Așteaptă aprobare”.
+
+**Limba pe rețea.** Descrierea pentru fiecare rețea se scrie în tonul din `textsAndTone` și în limba din `textsAndTone.languageByNetwork` pentru rețeaua respectivă (de exemplu `{ "linkedin": "en" }`); o rețea care nu apare acolo folosește `language`. Slide-urile sunt în `language`; dacă o rețea cere altă limbă, propui omului o variantă tradusă a slide-urilor pentru ea.
 
 ### Pui caruselul în aplicație (cu acordul omului)
 
 Ca agentul de publicare să-l găsească, caruselul intră în biblioteca brandului ca **draft**:
 
 1. Pentru fiecare imagine, în ordinea slide-urilor: `open_file_upload` (`name`, `mimeType: image/png`, `size` în octeți), apoi `PUT` cu fișierul la `uploadUrl`, fără autorizare, cu `Content-Type: image/png`; păstrezi `id`-ul din răspuns. Dacă nu poți trimite fișierele din mediul tău, îi spui omului să le urce în aplicație.
-2. `register_content` cu `fileIds` în ordinea slide-urilor (2-10 imagini fac un carusel), `text` și `networkTexts` din fișă. La `content.duplicate_file` întrebi omul înainte de `allowDuplicate: true`. La `storage.not_connected` sau `storage.reconnect_required` îi dai omului `connectUrl`.
+2. `register_content` cu `fileIds` în ordinea slide-urilor (2-10 imagini fac un carusel), `text` (descrierea comună, în `textsAndTone.language`) și `networkTexts` din fișă (fiecare în limba rețelei). La `content.duplicate_file` întrebi omul înainte de `allowDuplicate: true`. La `storage.not_connected` sau `storage.reconnect_required` îi dai omului `connectUrl`.
 
 Spui omului că elementul așteaptă aprobarea în aplicație. Tu nu aprobi și nu programezi.
 

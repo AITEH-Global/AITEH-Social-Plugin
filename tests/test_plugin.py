@@ -1,0 +1,112 @@
+"""Structura marketplace-ului și a pluginului, plus verificarea că nu au rămas valori de brand."""
+import json
+import os
+import re
+import sys
+import tempfile
+import shutil
+import unittest
+
+from helpers import PLUGIN, ROOT, SKILLS
+
+sys.path.insert(0, os.path.join(ROOT, "tools"))
+import check_no_brand_values as checker  # noqa: E402
+
+SKILL_NAMES = ["social-media-video", "social-media-carusel", "social-media-publicare", "social-media-analist"]
+
+# Uneltele MCP pe care le pot folosi skill-urile: cele din aplicație (modulul mcp) și cele din
+# contractul profilului brandului (P10). Un skill nu are voie să ceară alte unelte.
+KNOWN_TOOLS = {
+    "list_brands", "list_social_connections", "open_file_upload", "register_content", "list_library_items",
+    "list_files", "schedule_post", "reschedule_post", "cancel_post", "list_posts", "retry_post_target",
+    "abandon_post_target", "confirm_post_target_published", "get_post_analytics", "get_best_posting_times",
+    "list_content_awaiting_approval", "get_brand_profile", "save_brand_profile_group",
+}
+TOOL_LIKE = re.compile(r"`((?:list|get|open|register|schedule|reschedule|cancel|retry|abandon|confirm|save)_[a-z_]+)`")
+
+
+def read(*parts):
+    with open(os.path.join(*parts), encoding="utf-8") as fh:
+        return fh.read()
+
+
+class MarketplaceTests(unittest.TestCase):
+    def test_marketplace_lists_the_plugin_with_a_relative_source(self):
+        market = json.loads(read(ROOT, ".claude-plugin", "marketplace.json"))
+        for key in ("name", "owner", "plugins"):
+            self.assertIn(key, market)
+        self.assertIn("name", market["owner"])
+        entry = market["plugins"][0]
+        self.assertTrue(entry["source"].startswith("./"))
+        self.assertNotIn("..", entry["source"])
+        self.assertTrue(os.path.isdir(os.path.join(ROOT, entry["source"])))
+        manifest = json.loads(read(ROOT, entry["source"], ".claude-plugin", "plugin.json"))
+        self.assertEqual(entry["name"], manifest["name"])
+        self.assertNotIn("version", entry)  # versiunea stă doar în plugin.json
+        self.assertTrue(manifest.get("version"))
+
+    def test_mcp_connector_is_configurable(self):
+        mcp = json.loads(read(PLUGIN, ".mcp.json"))
+        server = mcp["mcpServers"]["aiteh-social"]
+        self.assertEqual(server["type"], "http")
+        self.assertIn("${AITEH_SOCIAL_MCP_URL", server["url"])
+
+    def test_no_top_level_bin_directory(self):
+        self.assertFalse(os.path.exists(os.path.join(PLUGIN, "bin")))
+
+
+class SkillTests(unittest.TestCase):
+    def test_each_skill_has_frontmatter_matching_its_folder(self):
+        self.assertEqual(sorted(os.listdir(SKILLS)), sorted(SKILL_NAMES))
+        for name in SKILL_NAMES:
+            text = read(SKILLS, name, "SKILL.md")
+            m = re.match(r"^---\nname: (.+)\ndescription: (.+)\n---\n", text)
+            self.assertIsNotNone(m, name)
+            self.assertEqual(m.group(1).strip('"'), name)
+
+    def test_each_skill_reads_the_brand_profile_first(self):
+        for name in SKILL_NAMES:
+            text = read(SKILLS, name, "SKILL.md")
+            self.assertIn("`list_brands`", text, name)
+            self.assertIn("`get_brand_profile`", text, name)
+            self.assertIn("complete: false", text, name)
+
+    def test_skills_use_only_known_mcp_tools(self):
+        for name in SKILL_NAMES:
+            used = set(TOOL_LIKE.findall(read(SKILLS, name, "SKILL.md")))
+            self.assertEqual(used - KNOWN_TOOLS, set(), name)
+
+    def test_no_em_or_en_dashes_in_texts_for_people(self):
+        files = [os.path.join(ROOT, "README.md")]
+        for dirpath, _, names in os.walk(PLUGIN):
+            files += [os.path.join(dirpath, n) for n in names if n.endswith((".md", ".json"))]
+        for path in files:
+            if os.path.exists(path):
+                self.assertNotRegex(read(path), "[–—]", os.path.relpath(path, ROOT))
+
+
+class BrandValueTests(unittest.TestCase):
+    def test_plugin_has_no_brand_values(self):
+        self.assertEqual(checker.find_problems(PLUGIN), [])
+
+    def test_checker_catches_hardcoded_brand_values(self):
+        tmp = tempfile.mkdtemp()
+        try:
+            with open(os.path.join(tmp, "script.py"), "w", encoding="utf-8") as fh:
+                fh.write('BLUE = "#0092FF"\nASS = "&H00814503"\nFONT = "Avenir RO"\nMOV = (82, 69, 138)\nGREY = (30, 30, 30)\n')
+            with open(os.path.join(tmp, "SKILL.md"), "w", encoding="utf-8") as fh:
+                fh.write("Carusel Fă-o singur vs. Cu BizAITEH, programat în Metricool. Culoare #034581.\n"
+                         "Agentul AITEH.\nSubstituent permis: #RRGGBB, produsul AITEH Social, pluginul aiteh-social.\n")
+            problems = "\n".join(checker.find_problems(tmp))
+            for expected in ("#0092FF", "&H00814503", "Avenir", "BizAITEH", "Metricool", "#034581", "(82, 69, 138)",
+                             "Fă-o singur", "„AITEH” în afara numelui produsului"):
+                self.assertIn(expected, problems)
+            self.assertNotIn("SKILL.md:3", problems)
+            self.assertNotIn("(30, 30, 30)", problems)
+            self.assertEqual(problems.count("în afara numelui produsului"), 2)  # liniile cu „Cu BizAITEH” și „Agentul AITEH.”
+        finally:
+            shutil.rmtree(tmp)
+
+
+if __name__ == "__main__":
+    unittest.main()

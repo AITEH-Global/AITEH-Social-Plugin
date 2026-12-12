@@ -90,13 +90,13 @@ Pluginul aduce conectorul în `plugins/aiteh-social/.mcp.json`:
   "mcpServers": {
     "aiteh-social": {
       "type": "http",
-      "url": "https://mrk.aitehglobal.com/mcp"
+      "url": "https://social.aitehglobal.com/mcp"
     }
   }
 }
 ```
 
-- Adresa e cea de producție trecută în README-ul modulului `mcp` din aplicație. E fixă, fără variabile de mediu, pentru că directorul Anthropic acceptă doar o adresă `https://` fixă. Pentru teste locale, se pornește Claude Code cu `--plugin-dir` pe o copie a pluginului în care `.mcp.json` are adresa locală (de exemplu `http://localhost:5173/mcp`).
+- Adresa e cea de producție a aplicației, `social.aitehglobal.com` (aceeași trebuie să fie în aplicație, la `MCP_RESOURCE_URL`, și în Accounts, la `OIDC_MCP_RESOURCES`). E fixă, fără variabile de mediu, pentru că directorul Anthropic acceptă doar o adresă `https://` fixă. Pentru teste locale, se pornește Claude Code cu `--plugin-dir` pe o copie a pluginului în care `.mcp.json` are adresa locală (de exemplu `http://localhost:5173/mcp`).
 - În Claude Code, după instalare: `/mcp`, apoi autentificarea la conectorul `aiteh-social` (login cu contul AITEH; tokenul îl primește Claude prin OAuth, nu se scrie nicăieri în plugin).
 - În claude.ai sau Claude Desktop: **Settings → Connectors → Add custom connector**, cu aceeași adresă. Dacă clientul are deja conectorul adăugat în claude.ai, nu-l adaugă a doua oară.
 

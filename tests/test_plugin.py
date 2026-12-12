@@ -12,7 +12,13 @@ from helpers import PLUGIN, ROOT, SKILLS
 sys.path.insert(0, os.path.join(ROOT, "tools"))
 import check_no_brand_values as checker  # noqa: E402
 
-SKILL_NAMES = ["social-media-video", "social-media-carusel", "social-media-publicare", "social-media-analist"]
+# Agenții care lucrează după profil și interviul care îl completează (US-P10-05).
+AGENT_SKILLS = ["social-media-video", "social-media-carusel", "social-media-publicare", "social-media-analist"]
+INTERVIEW_SKILL = "interviu-profil-brand"
+SKILL_NAMES = AGENT_SKILLS + [INTERVIEW_SKILL]
+PROFILE_GROUPS = ["company", "visualIdentity", "video", "carousels", "textsAndTone", "publishing"]
+MINIMUM_FIELDS = ["company.name", "company.description", "visualIdentity.logo", "visualIdentity.colors",
+                  "textsAndTone.tone"]
 
 # Uneltele MCP pe care le pot folosi skill-urile: cele din aplicație (modulul mcp) și cele din
 # contractul profilului brandului (P10). Un skill nu are voie să ceară alte unelte.
@@ -74,7 +80,13 @@ class SkillTests(unittest.TestCase):
             text = read(SKILLS, name, "SKILL.md")
             self.assertIn("`list_brands`", text, name)
             self.assertIn("`get_brand_profile`", text, name)
+
+    def test_agents_send_an_incomplete_profile_to_the_app_or_the_interview(self):
+        for name in AGENT_SKILLS:
+            text = read(SKILLS, name, "SKILL.md")
             self.assertIn("complete: false", text, name)
+            self.assertIn(f"`{INTERVIEW_SKILL}`", text, name)
+            self.assertIn("în aplicație", text, name)
 
     def test_skills_use_only_known_mcp_tools(self):
         for name in SKILL_NAMES:
@@ -89,6 +101,36 @@ class SkillTests(unittest.TestCase):
             for code in ("brand_profile.file_not_set", "storage.not_connected", "storage.reconnect_required",
                          "storage.not_found", "storage.unavailable", "connectUrl"):
                 self.assertIn(code, text, f"{name}: {code}")
+
+    def test_interview_asks_only_what_is_missing_and_saves_whole_groups(self):
+        text = read(SKILLS, INTERVIEW_SKILL, "SKILL.md")
+        for needed in ("`save_brand_profile_group`", "`missingRequired`", "`missingOptional`", "`defaultsApplied`",
+                       "`storageLinked`", "înlocuiește", "nu se mai întreabă", "rezumat"):
+            self.assertIn(needed, text, needed)
+        for group in PROFILE_GROUPS:
+            self.assertIn(f"`{group}`", text, group)
+        # Întâi câmpurile minime, în ordinea din story.
+        order = [text.index(f"`{field}`") for field in MINIMUM_FIELDS]
+        self.assertEqual(order, sorted(order))
+        for field in ("languageByNetwork", "contentPillars"):
+            self.assertIn(field, text, field)
+
+    def test_interview_keeps_its_state_in_the_profile_not_in_local_files(self):
+        text = read(SKILLS, INTERVIEW_SKILL, "SKILL.md")
+        self.assertIn("Starea interviului e profilul", text)
+        self.assertIn("Nu ții fișiere locale", text)
+
+    def test_interview_uses_real_files_from_the_linked_storage(self):
+        text = read(SKILLS, INTERVIEW_SKILL, "SKILL.md")
+        for needed in ("`list_files`", "`open_file_upload`", "Nu inventezi o referință", "connectUrl",
+                       "`get_brand_profile_file_url`"):
+            self.assertIn(needed, text, needed)
+
+    def test_interview_explains_validation_errors(self):
+        text = read(SKILLS, INTERVIEW_SKILL, "SKILL.md")
+        for code in ("brand_profile.invalid_value", "brand_profile.unknown_field", "workspace.permission_denied",
+                     "subscription.inactive", "storage.unavailable", "`expected`", "reîntrebi"):
+            self.assertIn(code, text, code)
 
     def test_skills_do_not_name_a_storage_provider(self):
         for name in SKILL_NAMES:

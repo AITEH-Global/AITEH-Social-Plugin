@@ -18,7 +18,7 @@ Lucrezi pentru orice brand din aplicația AITEH Social. **Tot ce ține de brand*
    - `textsAndTone`: `tone`, `language`, `languageByNetwork` (limba pe rețea), `wordsToAvoid`, `hashtags`, `callToAction`, `examples`, `contentPillars` (pilonii de conținut: `name`, `description`);
    - `company`: `name`, `description`, `audience`, `offer`, `website`;
    - `publishing`: `networks`.
-3. **Profil incomplet (`complete: false`).** Spui clar, în cuvinte, ce lipsește din `missingRequired` (de exemplu „lipsesc logo-ul și culorile brandului”) și propui completarea: în aplicație, pe pagina profilului brandului, sau prin interviul de profil al agentului, când va fi disponibil. Apoi mergi mai departe:
+3. **Profil incomplet (`complete: false`).** Spui clar, în cuvinte, ce lipsește din `missingRequired` (de exemplu „lipsesc logo-ul și culorile brandului”) și propui completarea: în aplicație, pe pagina profilului brandului, sau aici, în Claude, cu interviul de profil (skill-ul `interviu-profil-brand`, pornit de exemplu cu „completează profilul brandului”). Apoi mergi mai departe:
    - pentru ce nu e minim, cu valorile implicite din profil (`defaultsApplied`), de exemplu fonturile standard ale agentului; spui ce implicite ai folosit;
    - pentru un câmp minim de care caruselul are nevoie (culorile, tonul), ceri persoanei valoarea pentru caruselul acesta și îi amintești s-o treacă în profil; fără logo, faci caruselul fără logo și o spui. Nu inventezi nicio valoare de brand.
 4. **Stocarea nelegată (`storageLinked: false`).** Referințele de fișiere (logo, fonturi) lipsesc. Spui asta, propui legarea stocării contului în aplicație și lucrezi fără ele, sau cu fișierele pe care ți le dă omul pentru caruselul acesta.

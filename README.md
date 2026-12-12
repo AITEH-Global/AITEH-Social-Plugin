@@ -12,12 +12,23 @@ Un singur plugin pentru toți clienții. Pluginul nu conține nicio valoare de b
 | `social-media-carusel`   | Generează caruselul (PNG 1080×1350 și PDF pentru LinkedIn) în culorile, fonturile și cu logo-ul brandului, plus fișa postării; cu acordul omului, îl pune în bibliotecă ca draft                               | `list_brands`, `get_brand_profile`, `get_brand_profile_file_url`, `open_file_upload`, `register_content`                                                                                                                                                                                      |
 | `social-media-publicare` | Programează elementele aprobate pe rețelele conectate, la orele din profil verificate cu rezultatele, și raportează calendarul; mută, anulează și rezolvă postările eșuate la cererea omului                   | `list_brands`, `get_brand_profile`, `list_social_connections`, `list_library_items`, `list_content_awaiting_approval`, `list_posts`, `get_best_posting_times`, `schedule_post`, `reschedule_post`, `cancel_post`, `retry_post_target`, `confirm_post_target_published`, `abandon_post_target` |
 | `social-media-analist`   | Raportul săptămânal din rezultatele postărilor, trecerea prin conturile de reper și ideile pentru săptămâna următoare                                                                                          | `list_brands`, `get_brand_profile`, `get_post_analytics`, `get_best_posting_times`, `list_posts`                                                                                                                                                                                              |
+| `interviu-profil-brand`  | Interviul profilului brandului: întreabă clientul, pe grupe și cu exemple, doar ce lipsește din profil (întâi câmpurile minime) sau ce vrea să schimbe, îi arată rezumatul și salvează grupa după confirmare; logo-ul, fonturile și outro-ul le alege din stocarea legată a contului; interviul întrerupt se reia de unde a rămas | `list_brands`, `get_brand_profile`, `save_brand_profile_group`, `get_brand_profile_file_url`, `list_files`, `open_file_upload` |
 
 Fișierele din profil (logo, fonturi, outro) stau în stocarea legată a contului clientului; profilul ține doar referința `{ storage, fileId, name }`. Agentul cere un link de descărcare cu `get_brand_profile_file_url` (un GET fără autentificare, valabil 5 minute), descarcă fișierul imediat în mediul de lucru și dă calea scripturilor. Doar când unealta dă eroare îi cere omului fișierul (iar la stocarea nelegată îi dă linkul de conectare, `connectUrl`).
 
 Culorile se citesc după rol (`primary`, `secondary`, `accent`, `text`), textele pe fiecare rețea se scriu în limba din `textsAndTone.languageByNetwork` (altfel `language`), iar pilonii de conținut (`textsAndTone.contentPillars`) dau ideile și etichetarea postărilor în raportul analistului.
 
-Când profilul e incomplet (`complete: false`), agentul spune ce lipsește, propune completarea în aplicație (sau prin interviul de profil, când va exista) și merge mai departe cu valorile implicite pentru ce nu e minim. Nu inventează valori de brand.
+Când profilul e incomplet (`complete: false`), agentul spune ce lipsește, propune completarea în aplicație sau în Claude, cu interviul de profil (`interviu-profil-brand`), și merge mai departe cu valorile implicite pentru ce nu e minim. Nu inventează valori de brand.
+
+### Interviul de profil, pas cu pas
+
+1. Clientul cere, de exemplu, „completează profilul brandului”. Claude alege brandul (`list_brands`) și citește profilul (`get_brand_profile`).
+2. Spune ce e completat și ce lipsește. Ce e deja completat (și în aplicație) nu se mai întreabă, doar se poate schimba la cerere.
+3. Întreabă întâi câmpurile minime (numele și descrierea firmei, logo-ul, culorile, tonul), apoi, dacă clientul vrea, câmpurile opționale lipsă, grupă cu grupă: `company`, `visualIdentity`, `video`, `carousels`, `textsAndTone`, `publishing`.
+4. La fiecare grupă arată rezumatul și, după confirmare, salvează cu `save_brand_profile_group`. Salvarea înlocuiește grupa, deci Claude trimite valorile existente plus cele noi.
+5. Logo-ul, fonturile și outro-ul se aleg din stocarea legată a contului (`list_files`) sau se urcă acolo (`open_file_upload`); profilul primește referința reală. Fără stocare legată, Claude îi spune clientului s-o lege în aplicație și sare câmpurile cu fișiere.
+6. O valoare refuzată de server (de exemplu o culoare care nu e hex sau un rol dublat) e explicată pe înțeles și reîntrebată.
+7. Interviul întrerupt se reia de unde a rămas: starea vine din profil (`missingRequired`, `missingOptional`), nu dintr-un fișier local.
 
 ## Structura
 
@@ -30,6 +41,7 @@ plugins/aiteh-social/
   skills/social-media-carusel/         SKILL.md, scripts/render_carousel.py, assets/fonts, examples/
   skills/social-media-publicare/       SKILL.md
   skills/social-media-analist/         SKILL.md
+  skills/interviu-profil-brand/        SKILL.md
 tests/                                 teste (unittest), nu se livrează clienților
 tools/check_no_brand_values.py         caută valori de brand rămase în plugin
 ```
@@ -96,18 +108,33 @@ python3 tools/check_no_brand_values.py
 
 - `tests/test_assemble_video.py`: stilul brandului e obligatoriu și validat, culorile și fontul din ASS vin din stil, stilul tăieturilor din profil (`natural`/`dynamic`, `fewer`/`more`), plus un montaj real pe un clip sintetic: logo-ul și outro-ul din profil apar în clip, iar fără ele nu se adaugă nimic.
 - `tests/test_render_carousel.py`: fundalul, logo-ul și fonturile vin din stil, alt brand dă alt aspect, diacriticele există în fontul standard, specificația incompletă e refuzată.
-- `tests/test_plugin.py`: structura marketplace-ului și a pluginului, frontmatter-ul skill-urilor, doar unelte MCP cunoscute, fără liniuțe lungi sau medii în texte, fără valori de brand (și un test că verificarea chiar le prinde).
+- `tests/test_plugin.py`: structura marketplace-ului și a pluginului, frontmatter-ul skill-urilor, doar unelte MCP cunoscute, fișierele din profil prin `get_brand_profile_file_url`, fără nume de furnizor de stocare, culorile pe rol, limba pe rețea și pilonii, trimiterea la interviu când profilul e incomplet, interviul (doar ce lipsește, câmpurile minime întâi, grupa întreagă la salvare, starea în profil, fișiere reale din stocare, erorile de validare), fără liniuțe lungi sau medii în texte, fără valori de brand (și un test că verificarea chiar le prinde).
 
 `tools/check_no_brand_values.py` caută în plugin coduri de culoare (hex, ASS, tupluri RGB colorate), nume și date ale unui client anume, „AITEH” în afara numelui produsului și orice referire la Metricool. Se rulează înainte de fiecare versiune.
 
 ## Cum se publică o versiune nouă
 
 1. Modificările se fac pe o ramură, cu testele și verificarea de mai sus trecute.
-2. În `plugins/aiteh-social/.claude-plugin/plugin.json` crește `version` (de exemplu `0.1.0` → `0.2.0`). Versiunea stă doar în `plugin.json`, nu și în `marketplace.json`. Fără versiune nouă, clienții rămân pe copia lor, chiar dacă repo-ul s-a schimbat.
-3. Commit, merge în `main`, tag `aiteh-social--v0.2.0`, push.
+2. În `plugins/aiteh-social/.claude-plugin/plugin.json` crește `version` (de exemplu `0.2.0` → `0.3.0`) și adaugă o notă la „Schimbări”. Versiunea stă doar în `plugin.json`, nu și în `marketplace.json`. Fără versiune nouă, clienții rămân pe copia lor, chiar dacă repo-ul s-a schimbat.
+3. Commit, merge în `main`, tag `aiteh-social--v0.3.0`, push.
 
 ## Cum ajung actualizările la clienți
 
 - **Claude Code:** pentru un marketplace terț, actualizarea automată e oprită până o pornește clientul (în `/plugin` → Marketplaces → `aiteh-plugins` → auto-update) sau administratorul lui, cu `"autoUpdate": true` în setările gestionate. Fără ea, clientul rulează `/plugin marketplace update aiteh-plugins`. Clientul primește versiunea nouă doar când `version` din `plugin.json` s-a schimbat.
 - **claude.ai prin setările organizației:** sincronizarea citește repo-ul, iar versiunea nouă ajunge la membrii organizației.
 - Profilul brandului nu ține de plugin: o schimbare de culori, logo sau ton se face în aplicație și se vede de la următoarea rulare a unui agent, fără versiune nouă.
+
+## Schimbări
+
+### 0.2.0
+
+- Skill nou, `interviu-profil-brand` (US-P10-05): interviul care completează profilul brandului din Claude, doar cu ce lipsește, grupă cu grupă, cu salvare după confirmare și reluare de unde a rămas.
+- Skill-urile urmează contractul final al profilului: culorile pe rol (`primary`, `secondary`, `accent`, `text`), fonturile `{ heading, body }` cu `{ name, file }`, referințele de fișiere cu stocare generică („stocarea legată a contului”).
+- Fișierele din profil (logo, fonturi, outro) se descarcă prin `get_brand_profile_file_url` (link de 5 minute); conectorul stocării din sesiune nu mai e folosit, iar omului i se cere fișierul doar când unealta dă eroare.
+- `textsAndTone.languageByNetwork`: textul fiecărei rețele se scrie în limba ei; publicarea semnalează limba greșită, nu o traduce.
+- `textsAndTone.contentPillars`: ideile video, de carusel și ale analistului pornesc de la piloni, iar analistul etichetează postările cu pilonii din profil.
+- Când profilul e incomplet, agenții trimit la aplicație sau la interviul de profil.
+
+### 0.1.0
+
+- Prima versiune (US-P10-03): marketplace-ul `aiteh-plugins`, pluginul `aiteh-social` cu agenții video, carusele, publicare și analist, după profilul brandului.

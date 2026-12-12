@@ -2,7 +2,7 @@
   "mcpServers": {
     "aiteh-social": {
       "type": "http",
-      "url": "${AITEH_SOCIAL_MCP_URL:-https://mrk.aitehglobal.com/mcp}"
+      "url": "https://mrk.aitehglobal.com/mcp"
     }
   }
 }

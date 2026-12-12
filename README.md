@@ -35,8 +35,9 @@ Când profilul e incomplet (`complete: false`), agentul spune ce lipsește, prop
 ```text
 .claude-plugin/marketplace.json        marketplace-ul „aiteh-plugins”
 plugins/aiteh-social/
-  .claude-plugin/plugin.json           manifestul pluginului (numele, versiunea)
-  .mcp.json                            conectorul AITEH Social (HTTP, adresă configurabilă)
+  .claude-plugin/plugin.json           manifestul pluginului (numele, versiunea, linkurile)
+  .claude-plugin/icon.png              iconița din directorul Anthropic (1024 px)
+  .mcp.json                            conectorul AITEH Social (HTTP, adresă fixă)
   skills/social-media-video/           SKILL.md, scripts/assemble_video.py, assets/fonts (fontul standard, OFL)
   skills/social-media-carusel/         SKILL.md, scripts/render_carousel.py, assets/fonts, examples/
   skills/social-media-publicare/       SKILL.md
@@ -87,13 +88,13 @@ Pluginul aduce conectorul în `plugins/aiteh-social/.mcp.json`:
   "mcpServers": {
     "aiteh-social": {
       "type": "http",
-      "url": "${AITEH_SOCIAL_MCP_URL:-https://mrk.aitehglobal.com/mcp}"
+      "url": "https://mrk.aitehglobal.com/mcp"
     }
   }
 }
 ```
 
-- Adresa implicită e cea de producție trecută în README-ul modulului `mcp` din aplicație (`https://mrk.aitehglobal.com/mcp`). Se schimbă cu variabila de mediu `AITEH_SOCIAL_MCP_URL`, de exemplu local: `AITEH_SOCIAL_MCP_URL=http://localhost:5173/mcp`.
+- Adresa e cea de producție trecută în README-ul modulului `mcp` din aplicație. E fixă, fără variabile de mediu, pentru că directorul Anthropic acceptă doar o adresă `https://` fixă. Pentru teste locale, se pornește Claude Code cu `--plugin-dir` pe o copie a pluginului în care `.mcp.json` are adresa locală (de exemplu `http://localhost:5173/mcp`).
 - În Claude Code, după instalare: `/mcp`, apoi autentificarea la conectorul `aiteh-social` (login cu contul AITEH; tokenul îl primește Claude prin OAuth, nu se scrie nicăieri în plugin).
 - În claude.ai sau Claude Desktop: **Settings → Connectors → Add custom connector**, cu aceeași adresă. Dacă clientul are deja conectorul adăugat în claude.ai, nu-l adaugă a doua oară.
 

@@ -59,11 +59,13 @@ class MarketplaceTests(unittest.TestCase):
         self.assertNotIn("version", entry)  # versiunea stă doar în plugin.json
         self.assertTrue(manifest.get("version"))
 
-    def test_mcp_connector_is_configurable(self):
+    def test_mcp_connector_has_fixed_https_url(self):
+        # directorul Anthropic cere o adresă https fixă, fără variabile de mediu
         mcp = json.loads(read(PLUGIN, ".mcp.json"))
         server = mcp["mcpServers"]["aiteh-social"]
         self.assertEqual(server["type"], "http")
-        self.assertIn("${AITEH_SOCIAL_MCP_URL", server["url"])
+        self.assertTrue(server["url"].startswith("https://"))
+        self.assertNotIn("$", server["url"])
 
     def test_no_top_level_bin_directory(self):
         self.assertFalse(os.path.exists(os.path.join(PLUGIN, "bin")))

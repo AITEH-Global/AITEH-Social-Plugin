@@ -1,0 +1,14 @@
+{
+  "name": "aiteh-plugins",
+  "description": "Pluginurile AITEH pentru Claude.",
+  "owner": {
+    "name": "AITEH"
+  },
+  "plugins": [
+    {
+      "name": "aiteh-social",
+      "source": "./plugins/aiteh-social",
+      "description": "Agenții de social media ai aplicației AITEH Social: video, carusele, publicare și analist, care lucrează după profilul brandului ales."
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # AITEH Social: pluginul pentru Claude
 
+> **Ramura `director-fara-scripturi`** e varianta trimisă în directorul de pluginuri Anthropic cât timp organizația AITEH nu e „Verified”: directorul primește atunci doar text și imagini, deci aici lipsesc agenții video și carusel (cu scripturile Python și fonturile lor), testele și `tools/`. Varianta completă e pe `main`; după verificare se trimite din nou `main` (decizia lui Eduard, 17.12.2026).
+
 Marketplace-ul de pluginuri AITEH și pluginul **`aiteh-social`**: agenții de social media ai aplicației AITEH Social, care lucrează în Claude-ul clientului, pe abonamentul lui, și vorbesc cu aplicația prin conectorul ei MCP.
 
 Un singur plugin pentru toți clienții. Pluginul nu conține nicio valoare de brand: la pornire, fiecare agent cere profilul brandului ales cu unealta MCP `get_brand_profile` și lucrează după el (culori, fonturi, logo, outro, stilul tăieturilor, ton, rețele, frecvență).
@@ -8,8 +10,6 @@ Un singur plugin pentru toți clienții. Pluginul nu conține nicio valoare de b
 
 | Skill                    | Ce face                                                                                                                                                                                                        | Unelte MCP folosite                                                                                                                                                                                                                                                                           |
 | ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `social-media-video`     | Montează filmarea brută într-un clip vertical (tăieturi, hook, subtitrări, logo, inserturi, outro) în stilul brandului și scrie fișa postării; cu acordul omului, pune clipul în biblioteca brandului ca draft | `list_brands`, `get_brand_profile`, `get_brand_profile_file_url`, `list_files`, `open_file_upload`, `register_content`                                                                                                                                                                        |
-| `social-media-carusel`   | Generează caruselul (PNG 1080×1350 și PDF pentru LinkedIn) în culorile, fonturile și cu logo-ul brandului, plus fișa postării; cu acordul omului, îl pune în bibliotecă ca draft                               | `list_brands`, `get_brand_profile`, `get_brand_profile_file_url`, `open_file_upload`, `register_content`                                                                                                                                                                                      |
 | `social-media-publicare` | Programează elementele aprobate pe rețelele conectate, la orele din profil verificate cu rezultatele, și raportează calendarul; mută, anulează și rezolvă postările eșuate la cererea omului                   | `list_brands`, `get_brand_profile`, `list_social_connections`, `list_library_items`, `list_content_awaiting_approval`, `list_posts`, `get_best_posting_times`, `schedule_post`, `reschedule_post`, `cancel_post`, `retry_post_target`, `confirm_post_target_published`, `abandon_post_target` |
 | `social-media-analist`   | Raportul săptămânal din rezultatele postărilor, trecerea prin conturile de reper și ideile pentru săptămâna următoare                                                                                          | `list_brands`, `get_brand_profile`, `get_post_analytics`, `get_best_posting_times`, `list_posts`                                                                                                                                                                                              |
 | `interviu-profil-brand`  | Interviul profilului brandului: întreabă clientul, pe grupe și cu exemple, doar ce lipsește din profil (întâi câmpurile minime) sau ce vrea să schimbe, îi arată rezumatul și salvează grupa după confirmare; logo-ul, fonturile și outro-ul le alege din stocarea legată a contului; interviul întrerupt se reia de unde a rămas | `list_brands`, `get_brand_profile`, `save_brand_profile_group`, `get_brand_profile_file_url`, `list_files`, `open_file_upload` |
@@ -40,22 +40,14 @@ plugins/aiteh-social/
   .mcp.json                            conectorul AITEH Social (HTTP, adresă fixă)
   README.md                            descrierea din directorul Anthropic, cu tot ce rulează, trimite și descarcă pluginul
   LICENSE                              licența proprietară (fonturile rămân sub OFL)
-  skills/social-media-video/           SKILL.md, scripts/assemble_video.py, assets/fonts (fontul standard, OFL)
-  skills/social-media-carusel/         SKILL.md, scripts/render_carousel.py, assets/fonts, examples/
   skills/social-media-publicare/       SKILL.md
   skills/social-media-analist/         SKILL.md
   skills/interviu-profil-brand/        SKILL.md
-tests/                                 teste (unittest), nu se livrează clienților
-tools/check_no_brand_values.py         caută valori de brand rămase în plugin
 ```
-
-Fontul standard al agentului e Montserrat (licență SIL Open Font License, `assets/fonts/OFL.txt`), folosit doar când brandul nu are fonturile lui în profil.
 
 ## Cerințe pe calculatorul clientului
 
 - Conectorul AITEH Social și un cont în aplicație (permisiunile din aplicație se aplică și în Claude).
-- Pentru video: Python 3, ffmpeg cu libass; Pillow recomandat.
-- Pentru carusele: Python 3 și Pillow.
 
 ## Instalare
 
@@ -104,16 +96,7 @@ Skill-urile numesc uneltele după numele lor (`get_brand_profile`, `schedule_pos
 
 ## Teste
 
-```bash
-python3 -m unittest discover -s tests -v
-python3 tools/check_no_brand_values.py
-```
-
-- `tests/test_assemble_video.py`: stilul brandului e obligatoriu și validat, culorile și fontul din ASS vin din stil, stilul tăieturilor din profil (`natural`/`dynamic`, `fewer`/`more`), plus un montaj real pe un clip sintetic: logo-ul și outro-ul din profil apar în clip, iar fără ele nu se adaugă nimic.
-- `tests/test_render_carousel.py`: fundalul, logo-ul și fonturile vin din stil, alt brand dă alt aspect, diacriticele există în fontul standard, specificația incompletă e refuzată.
-- `tests/test_plugin.py`: structura marketplace-ului și a pluginului, frontmatter-ul skill-urilor, doar unelte MCP cunoscute, fișierele din profil prin `get_brand_profile_file_url`, doar id-urile reale ale furnizorului de stocare (`google_drive`, `sharepoint`, `local` în dezvoltare) și `storage` luat din `list_files`, culorile pe rol, limba pe rețea și pilonii, trimiterea la interviu când profilul e incomplet, interviul (doar ce lipsește, câmpurile minime întâi, grupa întreagă la salvare, starea în profil, fișiere reale din stocare, erorile de validare), fără liniuțe lungi sau medii în texte, fără valori de brand (și un test că verificarea chiar le prinde).
-
-`tools/check_no_brand_values.py` caută în plugin coduri de culoare (hex, ASS, tupluri RGB colorate), nume și date ale unui client anume, „AITEH” în afara numelui produsului și orice referire la Metricool. Se rulează înainte de fiecare versiune.
+Testele (`tests/`) și verificarea valorilor de brand (`tools/check_no_brand_values.py`) sunt pe `main`; pe această ramură nu există, pentru că directorul nu primește fișiere Python de la o organizație neverificată.
 
 ## Cum se publică o versiune nouă
 
@@ -128,6 +111,10 @@ python3 tools/check_no_brand_values.py
 - Profilul brandului nu ține de plugin: o schimbare de culori, logo sau ton se face în aplicație și se vede de la următoarea rulare a unui agent, fără versiune nouă.
 
 ## Schimbări
+
+### 0.2.5 (ramura `director-fara-scripturi`)
+
+- Varianta pentru directorul Anthropic, fără agenții video și carusel, fără scripturi, fonturi, teste și `tools/`. Agenții video și carusel revin cu trimiterea lui `main`, după ce AITEH devine organizație Verified.
 
 ### 0.2.1
 

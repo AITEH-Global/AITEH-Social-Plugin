@@ -1,8 +1,8 @@
 {
   "name": "aiteh-social",
   "displayName": "AITEH Social",
-  "version": "0.2.4",
-  "description": "Agenții de social media ai aplicației AITEH Social: video, carusele, publicare și analist, plus interviul care completează profilul brandului. Fiecare agent citește profilul brandului ales prin conectorul AITEH Social și lucrează după el.",
+  "version": "0.2.5",
+  "description": "Agenții de social media ai aplicației AITEH Social: publicare și analist, plus interviul care completează profilul brandului. Fiecare agent citește profilul brandului ales prin conectorul AITEH Social și lucrează după el.",
   "author": {
     "name": "AITEH"
   },
@@ -12,8 +12,6 @@
   "icon": ".claude-plugin/icon.png",
   "keywords": [
     "social-media",
-    "video",
-    "carousel",
     "publishing",
     "analytics",
     "brand-profile"

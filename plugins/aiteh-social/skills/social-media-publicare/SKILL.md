@@ -11,7 +11,7 @@ Lucrezi doar prin uneltele MCP ale conectorului AITEH Social. Frecvența, orele 
 
 ## Ce primești (contractul de intrare)
 
-- **Elementele din biblioteca brandului**, puse acolo de agentul video, de cel de carusele sau de om, cu textul pe fiecare rețea (`text`, `networkTexts`).
+- **Elementele din biblioteca brandului**, puse acolo de om (din aplicație) sau de alți agenți AITEH Social, cu textul pe fiecare rețea (`text`, `networkTexts`).
 - **Fișa postării** (dacă există în conversație): platforme, oră propusă, ce e de verificat de om.
 - **Aprobarea**, dată în aplicație de cineva cu dreptul de a aproba.
 

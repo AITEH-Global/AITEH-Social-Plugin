@@ -8,7 +8,7 @@
     {
       "name": "aiteh-social",
       "source": "./plugins/aiteh-social",
-      "description": "Agenții de social media ai aplicației AITEH Social: video, carusele, publicare și analist, care lucrează după profilul brandului ales, plus interviul care completează profilul."
+      "description": "Agenții de social media ai aplicației AITEH Social: publicare și analist, care lucrează după profilul brandului ales, plus interviul care completează profilul."
     }
   ]
 }

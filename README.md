@@ -112,6 +112,11 @@ Testele (`tests/`) și verificarea valorilor de brand (`tools/check_no_brand_val
 
 ## Schimbări
 
+### 0.2.6 (ramura `director-fara-scripturi`)
+
+- `privacyPolicyUrl` trimite la politica aplicației (`/social-agent/politica-de-confidentialitate`), care descrie folosirea din Claude.
+- Analistul nu mai rulează cod JavaScript în paginile web (Meta Ad Library, YouTube): citește textul paginii.
+
 ### 0.2.5 (ramura `director-fara-scripturi`)
 
 - Varianta pentru directorul Anthropic, fără agenții video și carusel, fără scripturi, fonturi, teste și `tools/`. Agenții video și carusel revin cu trimiterea lui `main`, după ce AITEH devine organizație Verified.

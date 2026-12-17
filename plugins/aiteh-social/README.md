@@ -22,12 +22,12 @@ The social media agents of the AITEH Social app, inside Claude. They work from t
 - **Brand files** (logo, fonts, outro): the files stay in the customer's own storage (Google Drive or SharePoint), connected in the app. The interview only checks that a chosen file is reachable, with a short-lived link (valid 5 minutes) that the app issues; it does not download the file and does not keep the link.
 - **Uploads** (interview only, when the customer adds a logo, font or outro): the file is sent with a plain PUT to an upload link that the app opens directly in the customer's own storage (Google Drive or SharePoint).
 - **Local programs**: none. The plugin holds only text instructions for Claude.
-- **Public web pages** (analyst only): Meta Ad Library, public pages of the benchmark accounts, YouTube channel RSS feeds and blogs, read in the browser. For Instagram, LinkedIn and TikTok it uses the browser session you are already signed in to; it never asks for passwords, does not solve CAPTCHAs and refuses optional cookies.
+- **Public web pages** (analyst only): Meta Ad Library, public pages of the benchmark accounts, YouTube channels and blogs, read in the browser as page text (no code is run in the pages). For Instagram, LinkedIn and TikTok it uses the browser session you are already signed in to; it never asks for passwords, does not solve CAPTCHAs and refuses optional cookies.
 - Nothing else: no telemetry, no other servers, no packages installed.
 
 ## Privacy, license, contact
 
-- Privacy policy: https://www.aitehglobal.com/politica-de-confidentialitate
+- Privacy policy: https://www.aitehglobal.com/social-agent/politica-de-confidentialitate
 - License: proprietary, see `LICENSE`.
 - Contact: office@aitehglobal.com
 

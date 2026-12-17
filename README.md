@@ -112,6 +112,10 @@ Testele (`tests/`) și verificarea valorilor de brand (`tools/check_no_brand_val
 
 ## Schimbări
 
+### 0.2.10 (ramura `director-fara-scripturi`)
+
+- Pluginul nu mai are nicio imagine: iconița a fost scoasă din plugin (directorul nu acceptă schimbarea imaginilor într-o actualizare). Iconița din director, logo-ul AITEH, se încarcă din pagina pluginului din director.
+
 ### 0.2.9 (ramura `director-fara-scripturi`)
 
 - Iconița pluginului este acum logo-ul AITEH (litera „a”, albastru).

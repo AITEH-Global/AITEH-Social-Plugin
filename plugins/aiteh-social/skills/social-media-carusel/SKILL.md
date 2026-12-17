@@ -24,6 +24,7 @@ Lucrezi pentru orice brand din aplicația AITEH Social. **Tot ce ține de brand*
 4. **Stocarea nelegată (`storageLinked: false`).** Referințele de fișiere (logo, fonturi) lipsesc. Spui asta, propui legarea stocării contului în aplicație și lucrezi fără ele, sau cu fișierele pe care ți le dă omul pentru caruselul acesta.
 5. **Raportul analistului.** Caută cel mai nou raport (artefactele cu „Raport social media” plus `company.name`). Ia ideile alese de om pentru carusele și ce merge (subiecte, formulări de deschidere).
 6. Dacă omul îți dă direct o idee, pornești de la ea. Fără idee de la om sau din raport, propui idei din pilonii brandului (`textsAndTone.contentPillars`), câte una pe pilon, și omul alege.
+7. **Imaginile clientului.** Pozele sau capturile pe care omul vrea să le pună în carusel le iei din zona aplicației, nu i le ceri din nou: le găsești cu `list_files` (după nume și `mimeType`; `thumbnailUrl` e doar o previzualizare mică, nu o folosești în slide-uri), apoi `get_file_url` cu `brandId` și `fileId` îți dă un link valabil 5 minute, de pe care descarci imediat fișierul în folderul de lucru. La `storage.not_found` sau `storage.not_downloadable` îi ceri omului fișierul; la `storage.not_connected` sau `storage.reconnect_required` îi dai `connectUrl` din eroare. Pentru logo și fonturi folosești `get_brand_profile_file_url` (mai jos).
 
 ### Fișierele din profil (logo, fonturi)
 

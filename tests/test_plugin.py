@@ -27,6 +27,7 @@ KNOWN_TOOLS = {
     "list_files", "schedule_post", "reschedule_post", "cancel_post", "list_posts", "retry_post_target",
     "abandon_post_target", "confirm_post_target_published", "get_post_analytics", "get_best_posting_times",
     "list_content_awaiting_approval", "get_brand_profile", "save_brand_profile_group", "get_brand_profile_file_url",
+    "get_file_url",
 }
 # Skill-urile care folosesc fișierele din profil (logo, fonturi, outro).
 FILE_SKILLS = ["social-media-video", "social-media-carusel"]
@@ -106,6 +107,18 @@ class SkillTests(unittest.TestCase):
             for code in ("brand_profile.file_not_set", "storage.not_connected", "storage.reconnect_required",
                          "storage.not_found", "storage.unavailable", "connectUrl"):
                 self.assertIn(code, text, f"{name}: {code}")
+
+    def test_client_files_come_from_the_zone_with_the_file_link_tool(self):
+        # Filmările brute și imaginile clientului se iau din zonă cu `get_file_url` (aplicația 0.2.3),
+        # nu se judecă după miniatură și nu i se cer omului din nou.
+        for name in FILE_SKILLS:
+            text = read(SKILLS, name, "SKILL.md")
+            for needed in ("`list_files`", "`get_file_url`", "`thumbnailUrl`", "5 minute",
+                           "storage.not_found", "storage.not_downloadable", "connectUrl"):
+                self.assertIn(needed, text, f"{name}: {needed}")
+        video = read(SKILLS, "social-media-video", "SKILL.md")
+        for code in ("storage.not_a_file", "storage.unavailable"):
+            self.assertIn(code, video, code)
 
     def test_interview_asks_only_what_is_missing_and_saves_whole_groups(self):
         text = read(SKILLS, INTERVIEW_SKILL, "SKILL.md")

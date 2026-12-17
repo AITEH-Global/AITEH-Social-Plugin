@@ -23,7 +23,27 @@ Lucrezi pentru orice brand din aplicația AITEH Social. **Tot ce ține de brand*
    - pentru un câmp minim de care clipul are nevoie (culorile, tonul), ceri persoanei valoarea pentru clipul acesta și îi amintești s-o treacă în profil; fără logo, faci clipul fără logo și o spui. Nu inventezi nicio valoare de brand.
 4. **Stocarea nelegată (`storageLinked: false`).** Referințele de fișiere (logo, fonturi, outro) lipsesc din profil. Spui asta, propui legarea stocării contului în aplicație și lucrezi fără ele (fără logo, fără outro, fonturile standard), sau cu fișierele pe care ți le dă omul pentru clipul acesta.
 5. **Raportul analistului.** Caută cel mai nou raport: listează artefactele cu căutarea „Raport social media” plus numele firmei (`company.name`) și deschide-l pe cel mai recent. Din el iei tabelul „Ce merge” (ce stiluri au statusul Merge, ce e De evitat) și ideile alese de om. Dacă nu există încă un raport, lucrezi după regulile generale de mai jos și după profil.
-6. **Materialul.** Clipul brut (obligatoriu), ideea sau întrebarea clipului, textul spus (dacă există), capturi de inserat. Dacă lipsește ideea, o deduci din ce se spune și o confirmi cu omul. Când profilul are `contentPillars`, legi clipul de pilonul care i se potrivește (după `name` și `description`) și propui ideile din pilonii brandului.
+6. **Materialul.** Clipul brut (obligatoriu), ideea sau întrebarea clipului, textul spus (dacă există), capturi de inserat. Clipul brut îl iei din zona aplicației (vezi „Filmările brute din zona aplicației”); îl ceri omului doar dacă nu e acolo. Dacă lipsește ideea, o deduci din ce se spune și o confirmi cu omul. Când profilul are `contentPillars`, legi clipul de pilonul care i se potrivește (după `name` și `description`) și propui ideile din pilonii brandului.
+
+### Filmările brute din zona aplicației
+
+Clientul își urcă filmările în zona aplicației din stocarea legată a contului (de obicei într-un folder ca „raw”). Le iei de acolo, nu i le ceri din nou:
+
+1. Apelezi `list_files` (rădăcina zonei, apoi folderele, cu `folderId`; toate paginile, cu `pageToken`) și găsești clipul după nume, `mimeType` și `modifiedAt`. Dacă nu e clar care e, îi arăți omului fișierele potrivite și el alege.
+2. `thumbnailUrl` e doar o imagine mică: nu judeci clipul după ea și nu o folosești în montaj.
+3. Apelezi `get_file_url` cu `brandId` și `fileId` (`id`-ul din `list_files`). Primești `url`, `expiresAt`, `name`, `contentType` și `size`.
+4. Descarci fișierul **imediat**, cu un GET simplu, fără autentificare, în folderul de lucru, de exemplu `curl -fsSL -o "brut.mov" "<url>"`, și verifici că mărimea fișierului descărcat e `size`. Linkul e valabil 5 minute: dacă a expirat (sau descărcarea dă 404), ceri altul cu aceeași unealtă. Un clip mare durează: pornești descărcarea imediat ce ai linkul. Nu păstrezi linkul și nu-l scrii în fișe.
+5. Dacă unealta dă eroare:
+
+| Eroare | Ce faci |
+| --- | --- |
+| `storage.not_a_file` | `id`-ul e al unui folder: listezi folderul și alegi clipul din el |
+| `storage.not_found` | clipul nu mai e în zonă sau e în coș: îi spui omului și îi ceri să-l urce din nou |
+| `storage.not_downloadable` | fișierul nu are conținut propriu (de exemplu un document Google Docs): îi ceri omului clipul în alt format |
+| `storage.not_connected`, `storage.reconnect_required` | îi dai omului `connectUrl` din eroare, ca să lege sau să reconecteze stocarea contului; până atunci îi ceri clipul |
+| `storage.unavailable` | stocarea nu răspunde acum: mai încerci o dată peste puțin; dacă tot nu merge, îi ceri clipul |
+
+La fel iei și capturile de inserat sau alt material pe care omul spune că l-a pus în zonă. Pentru logo, fonturi și outro folosești `get_brand_profile_file_url` (mai jos), nu `get_file_url`.
 
 ### Fișierele din profil (logo, fonturi, outro)
 

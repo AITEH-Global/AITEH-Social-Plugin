@@ -112,6 +112,10 @@ Testele (`tests/`) și verificarea valorilor de brand (`tools/check_no_brand_val
 
 ## Schimbări
 
+### 0.2.8 (ramura `director-fara-scripturi`)
+
+- Fără comenzi în textul pluginului (cerința directorului): interviul descrie uploadul în cuvinte, fără exemplul de comandă, iar README-ul pluginului nu mai pomenește tokenuri sau instalări.
+
 ### 0.2.7 (ramura `director-fara-scripturi`)
 
 - Interviul de profil nu mai numește fișiere sau formate de imagine și font (cerința directorului pentru un plugin nou cu iconiță): descrie logo-ul, fonturile și outro-ul generic.

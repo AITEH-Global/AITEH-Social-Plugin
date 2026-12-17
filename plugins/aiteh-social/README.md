@@ -14,7 +14,7 @@ The social media agents of the AITEH Social app, inside Claude. They work from t
 
 ## Requirements
 
-- An AITEH Social account, signed in to the AITEH Social connector (OAuth with your AITEH account; Claude receives the token, the plugin never stores it).
+- An AITEH Social account, signed in to the AITEH Social connector (sign-in with your AITEH account is handled by Claude; the plugin stores no sign-in data).
 
 ## What the plugin runs, sends and fetches
 
@@ -23,7 +23,7 @@ The social media agents of the AITEH Social app, inside Claude. They work from t
 - **Uploads** (interview only, when the customer adds a logo, font or outro): the file is sent with a plain PUT to an upload link that the app opens directly in the customer's own storage (Google Drive or SharePoint).
 - **Local programs**: none. The plugin holds only text instructions for Claude.
 - **Public web pages** (analyst only): Meta Ad Library, public pages of the benchmark accounts, YouTube channels and blogs, read in the browser as page text (no code is run in the pages). For Instagram, LinkedIn and TikTok it uses the browser session you are already signed in to; it never asks for passwords, does not solve CAPTCHAs and refuses optional cookies.
-- Nothing else: no telemetry, no other servers, no packages installed.
+- Nothing else: no telemetry, no other servers, nothing added to your computer.
 
 ## Privacy, license, contact
 

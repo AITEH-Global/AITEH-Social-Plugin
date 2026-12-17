@@ -112,6 +112,10 @@ Testele (`tests/`) și verificarea valorilor de brand (`tools/check_no_brand_val
 
 ## Schimbări
 
+### 0.2.7 (ramura `director-fara-scripturi`)
+
+- Interviul de profil nu mai numește fișiere sau formate de imagine și font (cerința directorului pentru un plugin nou cu iconiță): descrie logo-ul, fonturile și outro-ul generic.
+
 ### 0.2.6 (ramura `director-fara-scripturi`)
 
 - `privacyPolicyUrl` trimite la politica aplicației (`/social-agent/politica-de-confidentialitate`), care descrie folosirea din Claude.

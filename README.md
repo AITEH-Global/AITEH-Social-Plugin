@@ -114,6 +114,10 @@ Testele (`tests/`) și verificarea valorilor de brand (`tools/check_no_brand_val
 
 ## Schimbări
 
+### 0.2.14 (ramura `director-fara-scripturi`)
+
+- `plugin.json` are acum, pentru pagina din director, linkurile spre documentație (ghidul de conectare la Claude), suport (pagina de contact) și termenii de utilizare ai AITEH Social. Restul pluginului e cel din 0.2.13.
+
 ### 0.2.13 (ramura `director-fara-scripturi`)
 
 - Folderul pluginului e exact cel din 0.2.8, cu iconița și README-ul pluginului; se schimbă doar `version`. 0.2.12 a fost refuzată tot pentru „Text changed”: README-ul pluginului avea un paragraf nou despre descărcarea fișierelor din zonă, iar câmpul `icon` lipsea din `plugin.json`. Îndrumarea pentru fișiere rămâne în serverul MCP (în producție din aplicația v0.2.5). Paragraful despre descărcare revine în README-ul pluginului după ce trece contestația.

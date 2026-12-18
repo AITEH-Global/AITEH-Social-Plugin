@@ -114,6 +114,10 @@ Testele (`tests/`) și verificarea valorilor de brand (`tools/check_no_brand_val
 
 ## Schimbări
 
+### 0.2.15 (ramura `director-fara-scripturi`)
+
+- Linkurile pentru pagina din director (politica de confidențialitate, documentația, suportul și termenii) duc spre paginile în engleză ale site-ului. 0.2.14 a fost refuzată automat pentru „Text changed”, din cauza adreselor noi; 0.2.15 merge la contestație.
+
 ### 0.2.14 (ramura `director-fara-scripturi`)
 
 - `plugin.json` are acum, pentru pagina din director, linkurile spre documentație (ghidul de conectare la Claude), suport (pagina de contact) și termenii de utilizare ai AITEH Social. Restul pluginului e cel din 0.2.13.

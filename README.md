@@ -114,6 +114,10 @@ Testele (`tests/`) și verificarea valorilor de brand (`tools/check_no_brand_val
 
 ## Schimbări
 
+### 0.2.12 (ramura `director-fara-scripturi`)
+
+- Textul skill-urilor e din nou exact cel din 0.2.8. Directorul refuză automat orice schimbare de text într-un plugin care are linkuri sau cuvinte ca „descarcă” (refuzurile 0.2.10 și 0.2.11). Îndrumarea pentru fișierele din zonă (`get_file_url` pentru a deschide un fișier, `open_file_upload` pentru a urca unul) stă acum în instrucțiunile serverului MCP AITEH Social, pe care Claude le primește la conectare. README-ul pluginului descrie în continuare descărcarea fișierelor din zonă.
+
 ### 0.2.11 (ramura `director-fara-scripturi`)
 
 - `get_file_url` (unealta nouă din aplicația AITEH Social 0.2.3): link de descărcare de 5 minute pentru orice fișier din zonă. Interviul îl folosește ca să vadă fișierul ales și să citească culorile din logo; publicarea, ca să verifice textul față de clip, fără să schimbe textul aprobat. Niciun agent nu mai cere omului un fișier care e deja în zonă și nu judecă un clip după miniatură.

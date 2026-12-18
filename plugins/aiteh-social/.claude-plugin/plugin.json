@@ -1,7 +1,7 @@
 {
   "name": "aiteh-social",
   "displayName": "AITEH Social",
-  "version": "0.2.12",
+  "version": "0.2.13",
   "description": "Agenții de social media ai aplicației AITEH Social: publicare și analist, plus interviul care completează profilul brandului. Fiecare agent citește profilul brandului ales prin conectorul AITEH Social și lucrează după el.",
   "author": {
     "name": "AITEH"
@@ -9,6 +9,7 @@
   "homepage": "https://www.aitehglobal.com",
   "repository": "https://github.com/AITEH-Global/AITEH-Social-Plugin",
   "privacyPolicyUrl": "https://www.aitehglobal.com/social-agent/politica-de-confidentialitate",
+  "icon": ".claude-plugin/icon.png",
   "keywords": [
     "social-media",
     "publishing",

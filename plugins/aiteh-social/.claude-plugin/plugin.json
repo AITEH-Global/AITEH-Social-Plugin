@@ -1,19 +1,20 @@
 {
   "name": "aiteh-social",
   "displayName": "AITEH Social",
-  "version": "0.2.6",
-  "description": "Agenții de social media ai aplicației AITEH Social: video, carusele, publicare și analist, plus interviul care completează profilul brandului. Fiecare agent citește profilul brandului ales prin conectorul AITEH Social și lucrează după el.",
+  "version": "0.2.15",
+  "description": "Agenții de social media ai aplicației AITEH Social: publicare și analist, plus interviul care completează profilul brandului. Fiecare agent citește profilul brandului ales prin conectorul AITEH Social și lucrează după el.",
   "author": {
     "name": "AITEH"
   },
   "homepage": "https://www.aitehglobal.com",
   "repository": "https://github.com/AITEH-Global/AITEH-Social-Plugin",
-  "privacyPolicyUrl": "https://www.aitehglobal.com/politica-de-confidentialitate",
+  "privacyPolicyUrl": "https://www.aitehglobal.com/en/social-agent/privacy-policy",
+  "documentationUrl": "https://www.aitehglobal.com/en/social-agent/claude-setup-guide",
+  "supportUrl": "https://www.aitehglobal.com/en/contact",
+  "termsOfServiceUrl": "https://www.aitehglobal.com/en/social-agent/terms-of-use",
   "icon": ".claude-plugin/icon.png",
   "keywords": [
     "social-media",
-    "video",
-    "carousel",
     "publishing",
     "analytics",
     "brand-profile"

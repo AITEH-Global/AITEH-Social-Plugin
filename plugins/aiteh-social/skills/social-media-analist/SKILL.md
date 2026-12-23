@@ -61,35 +61,22 @@ Nu căuta după cuvânt cheie: aduce și alte firme cu nume asemănător. Caută
 
 (`<ȚARA>` e codul țării brandului, de exemplu RO; `country=ALL` pentru firmele internaționale.)
 
-Dacă nu ai ID-ul, fă o căutare după numele firmei, apoi rulează în pagină:
+Dacă nu ai ID-ul, caută pagina după numele firmei în Ad Library și alege din lista de sugestii pagina care se potrivește (numele, poza și linkul spre site). ID-ul apare în adresa paginii cu reclame (`view_all_page_id=`). Dacă sunt mai multe pagini cu nume asemănător și nu e clar care e a firmei, o treci la „Ce n-am putut verifica”.
 
-```js
-const h=document.documentElement.innerHTML;
-[...new Set([...h.matchAll(/"page_name":"([^"]+)"[^{}]{0,400}?"page_id":"(\d+)"/g)].map(x=>x[1]+'='+x[2]).concat([...h.matchAll(/"page_id":"(\d+)"[^{}]{0,400}?"page_name":"([^"]+)"/g)].map(x=>x[2]+'='+x[1])))]
-```
+Pe pagina cu reclamele firmei, așteaptă câteva secunde și derulează până se încarcă toate cardurile. Citește din textul paginii:
 
-Pe pagina cu reclamele firmei, așteaptă câteva secunde și rulează (scriptul se bazează pe textele în engleză ale Ad Library):
+- numărul total de rezultate, din antet;
+- la fiecare card: `Library ID`, data din „Started running on” și primele rânduri ale textului reclamei;
+- câte mesaje sunt diferite (aceeași creație apare des pe mai multe carduri);
+- cea mai veche și cea mai nouă dată de pornire, cu `Library ID`-ul lor.
 
-```js
-let prev=-1; for(let i=0;i<10;i++){window.scrollTo(0,document.body.scrollHeight); await new Promise(r=>setTimeout(r,1800)); const c=document.body.innerText.split('Library ID: ').length; if(c===prev) break; prev=c;}
-const t=document.body.innerText;
-const b=t.split('Library ID: ').slice(1).map(x=>{const id=x.split('\n')[0].trim(); const d=((x.match(/Started running on ([^\n·]+)/)||[])[1]||'').trim(); const m=x.match(/Sponsored\n([\s\S]{0,100})/)||[]; return {id,d,ts:Date.parse(d),txt:(m[1]||'').replace(/\s+/g,' ').trim()}});
-const v=b.filter(x=>!isNaN(x.ts));
-const o=v.reduce((a,x)=>!a||x.ts<a.ts?x:a,null), nw=v.reduce((a,x)=>!a||x.ts>a.ts?x:a,null);
-JSON.stringify({total:(t.match(/~?[\d,]+ results?/)||[])[0], carduri:b.length, mesaje_unice:new Set(b.map(x=>x.txt.slice(0,80))).size, cea_mai_veche:o&&{data:o.d,id:o.id}, cea_mai_noua:nw&&{data:nw.d,id:nw.id}})
-```
+Nu rulezi cod în pagină și nu ocolești limitele site-ului. Dacă pagina nu se încarcă sau cere autentificare, treci contul la „Ce n-am putut verifica”.
 
 Linkul unei reclame anume: `https://www.facebook.com/ads/library/?id=<Library ID>`.
 
 ### Organic
 
-- **YouTube:** pe pagina canalului, fluxul RSS public dă data fiecărui video:
-
-```js
-const l=document.querySelector('link[type="application/rss+xml"]'); const x=await fetch(l.href).then(r=>r.text());
-[...x.matchAll(/<entry>[\s\S]*?<title>([^<]*)<\/title>[\s\S]*?<published>([^<]*)<\/published>/g)].map(m=>m[2].slice(0,10)+' | '+m[1])
-```
-
+- **YouTube:** pe pagina canalului, în fila cu videoclipuri, citești titlurile și cât de recente sunt ultimele videoclipuri (data exactă apare pe pagina fiecărui videoclip).
 - **Instagram, LinkedIn, TikTok:** postările și datele lor se văd doar cu cont. Folosești sesiunea în care omul e deja logat în browser. Dacă nu e logat, treci platforma la „Ce n-am putut verifica” și spui ce trebuie.
 - **Bloguri și site-uri:** data celui mai nou articol.
 

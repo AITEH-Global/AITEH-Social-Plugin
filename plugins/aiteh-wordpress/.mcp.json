@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aiteh-wordpress": {
+      "type": "http",
+      "url": "https://accounts.aitehglobal.com/mcp/wordpress"
+    }
+  }
+}

@@ -9,6 +9,11 @@
       "name": "aiteh-social",
       "source": "./plugins/aiteh-social",
       "description": "Agenții de social media ai aplicației AITEH Social: video, carusele, publicare și analist, care lucrează după profilul brandului ales, plus interviul care completează profilul."
+    },
+    {
+      "name": "aiteh-wordpress",
+      "source": "./plugins/aiteh-wordpress",
+      "description": "Agenții pentru site-urile WordPress administrate de AITEH: redactor de conținut, manager de magazin WooCommerce, sănătatea site-ului și SEO, prin conectorul AITEH WordPress."
     }
   ]
 }

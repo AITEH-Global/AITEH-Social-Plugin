@@ -1,0 +1,19 @@
+{
+  "name": "aiteh-wordpress",
+  "displayName": "AITEH WordPress",
+  "version": "0.1.0",
+  "description": "Patru agenți pentru site-urile tale WordPress administrate de AITEH: redactor de conținut, manager de magazin WooCommerce, sănătatea site-ului și SEO. Lucrează prin conectorul AITEH WordPress, cu drepturile rolului tău din WordPress, și nu schimbă nimic fără confirmarea ta. / Four agents for your WordPress sites managed by AITEH: content editor, WooCommerce shop manager, site health and SEO. They work through the AITEH WordPress connector, with the rights of your WordPress role, and change nothing without your confirmation.",
+  "author": {
+    "name": "AITEH"
+  },
+  "homepage": "https://www.aitehglobal.com",
+  "repository": "https://github.com/AITEH-Global/AITEH-Social-Plugin",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "wordpress",
+    "woocommerce",
+    "content",
+    "seo",
+    "site-health"
+  ]
+}

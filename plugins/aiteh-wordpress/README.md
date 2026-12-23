@@ -34,6 +34,16 @@ Alte limite de acum:
 - Agentul SEO nu vede descrierea meta din pluginul de SEO, titlurile din text, linkurile din text și nici date de trafic.
 - Agentul de sănătate nu vede erorile serverului, viteza site-ului sau copiile de siguranță.
 
+## Ce date trimite pluginul
+
+- **Nu rulează cod pe calculatorul tău** și nu păstrează nimic pe el. Pluginul conține doar instrucțiuni pentru Claude și adresa conectorului.
+- **Un singur server:** cererile lui Claude merg la conectorul AITEH WordPress (`https://accounts.aitehglobal.com/mcp/wordpress`). AITEH Accounts verifică la ce site-uri ai acces și trimite cererea site-ului WordPress ales, care o execută cu rolul tău.
+- **Ce pleacă spre site:** ce cere Claude pentru sarcina ta, de exemplu id-ul unui articol, o perioadă de raport sau textul unei ciorne pe care ai acceptat s-o salvezi.
+- **Ce vine înapoi:** conținutul site-ului tău (articole, pagini, produse, comenzi, versiuni), pe care Claude îl folosește în conversație. Comenzile pot conține date personale ale clienților; agenții le arată doar când sarcina le cere.
+- **Autentificarea** se face cu contul AITEH, prin OAuth, în browser. Pluginul nu vede parola.
+- **Jurnalul:** fiecare apel se scrie în jurnalul site-ului, pe numele tău, și se păstrează 90 de zile.
+- Politica de confidențialitate AITEH: https://aiteh.net/ro/politica-de-confidentialitate
+
 ## Instalare
 
 ### Claude (aplicația) și Cowork
@@ -137,6 +147,16 @@ Other current limits:
 - The agents read an article's text without its formatting. So the content editor rewrites the text only of articles created in the same conversation; for the others it gives you the new text to paste in the editor.
 - The SEO agent does not see the SEO plugin's meta description, the headings and links inside the text, or traffic data.
 - The site health agent does not see server errors, site speed or backups.
+
+## What data the plugin sends
+
+- **It runs no code on your computer** and keeps nothing on it. The plugin holds only instructions for Claude and the connector's address.
+- **One server:** Claude's requests go to the AITEH WordPress connector (`https://accounts.aitehglobal.com/mcp/wordpress`). AITEH Accounts checks which sites you have access to and passes the request to the chosen WordPress site, which runs it with your role.
+- **What goes to the site:** what Claude asks for your task, for example the id of a post, a report period, or the text of a draft you agreed to save.
+- **What comes back:** your site's content (posts, pages, products, orders, versions), which Claude uses in the conversation. Orders can hold customers' personal data; the agents show it only when the task needs it.
+- **Sign-in** is with your AITEH account, through OAuth, in the browser. The plugin never sees your password.
+- **The log:** every call is written to the site's log, under your name, and kept for 90 days.
+- AITEH privacy policy: https://aiteh.net/privacy-policy
 
 ## Installation
 

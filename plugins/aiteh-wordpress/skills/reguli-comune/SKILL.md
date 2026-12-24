@@ -36,7 +36,7 @@ These rules bind every agent of this plugin (`redactor-continut`, `manager-magaz
 
 Reading needs no confirmation. Anything that changes the site does.
 
-Tools that change a site: `aiteh-content-create`, `aiteh-content-update`, `aiteh-woo-order-status`, `aiteh-woo-order-note`, `aiteh-woo-stock-set`, and any tool of a site that is not marked read-only.
+Tools that change a site: `aiteh-content-create`, `aiteh-content-update`, `aiteh-seo-update`, `aiteh-woo-order-status`, `aiteh-woo-order-note`, `aiteh-woo-stock-set`, and any tool of a site that is not marked read-only.
 
 Before each change:
 
@@ -71,7 +71,7 @@ Saving a new draft is the lightest change: the person must have agreed to the te
 
 ## 6. What has no tool is not done
 
-There are no tools to delete anything, change prices or edit products, take payments, issue refunds, cancel orders, or manage users, plugins, themes and settings. Say so and point the person to wp-admin. Do not imitate these with other tools (emptying a post instead of deleting it, moving an order to another status instead of cancelling it).
+There are no tools to delete anything, change prices or edit products, take payments, issue refunds, cancel orders, change robots (noindex, nofollow) or canonical URLs, or manage users, plugins, themes and settings. Say so and point the person to wp-admin. Do not imitate these with other tools (emptying a post instead of deleting it, moving an order to another status instead of cancelling it).
 
 ## 7. Language
 
@@ -112,6 +112,9 @@ The names below are the tools of the AITEH MCP plugin on a site. A site offers o
 | `aiteh-content-media` | reads | Media library files | upload files |
 | `aiteh-content-create` | **changes** | Creates a post or page; draft unless a status is given | edit posts or pages; publish needs the right to publish |
 | `aiteh-content-update` | **changes** | Changes fields of a post or page; content replaces the whole text; takes `expected_version` | edit that item |
+| `aiteh-seo-audit` | reads | Lists posts or pages with the state of their SEO fields (Yoast SEO or Rank Math) and their problems; at most 100 per page | as `aiteh-content-list` |
+| `aiteh-seo-get` | reads | The SEO fields of one post or page: SEO title (stored and resolved), meta description, focus keyword, canonical, robots, social title and description, scores, `seo_version` | as the item allows |
+| `aiteh-seo-update` | **changes** | Changes SEO title, meta description, focus keyword, social title and description; requires `expected_seo_version` | edit that item |
 | `aiteh-woo-order-list` | reads | Orders by status, dates, exact billing email | read orders |
 | `aiteh-woo-order-get` | reads | One order: amounts, lines, addresses, notes | read orders |
 | `aiteh-woo-product-list` | reads | Products by search, status, stock status, category slug | manage products |
@@ -136,7 +139,7 @@ Each agent does its own job and hands over the rest:
 - writing or changing posts and pages → `redactor-continut`;
 - orders, sales, stock, products → `manager-magazin`;
 - versions, updates, the state of the site → `sanatate-site`;
-- SEO and content review proposals → `seo-revizie`.
+- SEO and content review proposals, and the SEO plugin's fields (SEO title, meta description, focus keyword, social texts) → `seo-revizie`.
 
 When a request belongs to another agent, say so and continue with that agent's skill. The chosen site and what was already read stay valid.
 

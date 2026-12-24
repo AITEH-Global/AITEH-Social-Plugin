@@ -9,7 +9,7 @@ Pluginul pentru Claude cu care lucrezi pe site-urile tale WordPress administrate
 | **Redactor de conținut** (`redactor-continut`) | Scrie articole și pagini în tonul site-ului și le salvează ca ciornă. Schimbă titlul, rezumatul, adresa, categoriile și etichetele. | Da, doar cu confirmarea ta |
 | **Manager de magazin** (`manager-magazin`) | Comenzile de azi, rapoarte de vânzări, stocuri, produse (WooCommerce). | Starea comenzii, nota comenzii și stocul, doar cu confirmarea ta |
 | **Sănătatea site-ului** (`sanatate-site`) | Versiuni, pluginuri neactualizate, ce ține site-ul. Raport cu priorități și pași recomandați. | Nu |
-| **SEO și revizie de conținut** (`seo-revizie`) | Propuneri concrete: titlu, rezumat, structură, linkuri interne, conținut slab sau duplicat. | Nu; aplicarea o face redactorul |
+| **SEO și revizie de conținut** (`seo-revizie`) | Propuneri concrete: titlu SEO, meta descriere, cuvânt-cheie, structură, linkuri interne, conținut slab sau duplicat. Citește câmpurile din Yoast SEO sau Rank Math. | Titlul SEO, meta descrierea și cuvântul-cheie, doar cu confirmarea ta; restul îl aplică redactorul |
 
 ## Cum lucrează agenții
 
@@ -26,12 +26,12 @@ Pluginul pentru Claude cu care lucrezi pe site-urile tale WordPress administrate
 
 ## Ce nu se poate face prin Claude
 
-Nu există unelte pentru: ștergeri, prețuri și editarea produselor, plăți, rambursări, anulări de comenzi, utilizatori, pluginuri, teme, setări. Agenții îți spun asta și te trimit în wp-admin.
+Nu există unelte pentru: ștergeri, prețuri și editarea produselor, plăți, rambursări, anulări de comenzi, noindex și adresa canonică, utilizatori, pluginuri, teme, setări. Agenții îți spun asta și te trimit în wp-admin.
 
 Alte limite de acum:
 
 - Agenții citesc textul unui articol fără formatare. De aceea redactorul rescrie textul doar la articolele create în aceeași conversație; la celelalte îți dă textul nou ca să-l pui tu în editor.
-- Agentul SEO nu vede descrierea meta din pluginul de SEO, titlurile din text, linkurile din text și nici date de trafic.
+- Agentul SEO vede câmpurile de SEO doar pe site-urile cu Yoast SEO sau Rank Math. Nu vede titlurile și linkurile din text și nici date de trafic.
 - Agentul de sănătate nu vede erorile serverului, viteza site-ului sau copiile de siguranță.
 
 ## Ce date trimite pluginul
@@ -124,7 +124,7 @@ The Claude plugin for working on your WordPress sites managed by AITEH. It bring
 | **Content editor** (`redactor-continut`) | Writes posts and pages in the site's tone and saves them as drafts. Changes title, excerpt, address, categories and tags. | Yes, only with your confirmation |
 | **Shop manager** (`manager-magazin`) | Today's orders, sales reports, stock, products (WooCommerce). | Order status, order note and stock, only with your confirmation |
 | **Site health** (`sanatate-site`) | Versions, plugins with updates, what the site holds. A report with priorities and recommended steps. | No |
-| **SEO and content review** (`seo-revizie`) | Concrete proposals: title, excerpt, structure, internal links, thin or duplicate content. | No; the content editor applies them |
+| **SEO and content review** (`seo-revizie`) | Concrete proposals: SEO title, meta description, focus keyword, structure, internal links, thin or duplicate content. Reads the fields of Yoast SEO or Rank Math. | SEO title, meta description and focus keyword, only with your confirmation; the content editor applies the rest |
 
 ## How the agents work
 
@@ -141,12 +141,12 @@ The Claude plugin for working on your WordPress sites managed by AITEH. It bring
 
 ## What cannot be done through Claude
 
-There are no tools for: deleting, prices and product editing, payments, refunds, cancelling orders, users, plugins, themes, settings. The agents tell you so and point you to wp-admin.
+There are no tools for: deleting, prices and product editing, payments, refunds, cancelling orders, noindex and the canonical URL, users, plugins, themes, settings. The agents tell you so and point you to wp-admin.
 
 Other current limits:
 
 - The agents read an article's text without its formatting. So the content editor rewrites the text only of articles created in the same conversation; for the others it gives you the new text to paste in the editor.
-- The SEO agent does not see the SEO plugin's meta description, the headings and links inside the text, or traffic data.
+- The SEO agent sees the SEO fields only on sites with Yoast SEO or Rank Math. It does not see the headings and links inside the text, or traffic data.
 - The site health agent does not see server errors, site speed or backups.
 
 ## What data the plugin sends

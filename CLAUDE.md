@@ -1,0 +1,65 @@
+# Pluginurile AITEH pentru Claude: reguli de lucru
+
+Repo-ul ține marketplace-ul `aiteh-plugins` și pluginurile `aiteh-social` și `aiteh-wordpress`. Notele de mai jos sunt pentru oricine (om sau Claude) schimbă ceva aici.
+
+## Ramuri
+
+- `main` e ramura implicită și e **urmărită de directorul Anthropic**: orice commit împins aici e preluat și scanat ca versiune nouă. Nu împinge lucruri neterminate pe `main`.
+- Din 24.12.2026, `main` are varianta fără scripturi (cât timp organizația AITEH nu e „Verified”). Varianta veche, cu agenții video și carusel, e pe `main-backup-2026-12-24`.
+- La fiecare release se ridică `version` din `plugin.json` al pluginului schimbat.
+- Validarea din portal ține pentru un singur commit: după un push, se apasă din nou Validate.
+
+## Înainte de orice push pe `main`
+
+```bash
+claude plugin validate plugins/<plugin> --strict
+claude plugin validate . --strict
+```
+
+- Fără `.DS_Store` sau `Thumbs.db` în repo: blochează trimiterea.
+- Fără cod care rulează pe calculatorul omului, fără `bin/`, fără binare în afară de imagini și fonturi: organizația nu e „Verified”.
+- Fără liniuțe lungi sau medii în texte (regula repo-ului).
+
+## Directorul Anthropic: ce cere
+
+Sursa: https://claude.com/docs/directory/publish și paginile legate (`/docs/plugins/submit`, `/docs/plugins/pre-submission-checklist`, `/docs/connectors/building/submission`, `/docs/connectors/building/review-criteria`), citite pe 24.12.2026. Regulile se pot schimba: recitește paginile înainte de o trimitere nouă.
+
+### Cine trimite
+
+- Planuri Pro, Max, Ultra, Team sau Enterprise; la Team și Enterprise trimite un Owner.
+- Cel mult 10 trimiteri în 24 de ore pe organizație; ciornele și trimiterile retrase se numără.
+- Prima organizație care trimite un folder de plugin îl ține. **Repo-ul și folderul nu se mai pot schimba după trimitere.**
+- „Verified” se cere din Help and appeals > Request verified (plan plătit și domeniu dovedit; decide un om de la Anthropic). Deblochează pachete npm/PyPI fixate pe versiune în pluginuri și conectori cu URL per client.
+
+### Plugin (Submit new > plugin)
+
+Pași: Source (repo, calea pluginului, ramura sau tag-ul, apoi Validate), Content, Listing, Data handling, Compliance, Review and submit.
+
+- Repo-ul trebuie să fie public până la publicare.
+- `plugin.json`: `name` cu litere mici, cifre și cratime, cel mult 64 de caractere; se verifică și `displayName`, `description`, `author.name`, `version`, `license` (sau un fișier LICENSE).
+- README de cel puțin 40 de cuvinte, de preferat `README.md`. **Textul lui apare ca descriere în director**, deci începutul contează. Trebuie să spună ce face pluginul și ce date trimite.
+- Iconiță în `plugin.json` și `privacyPolicyUrl` când pluginul vorbește cu un server: le cere pagina Source din portal. `privacyPolicyUrl`, `documentationUrl`, `supportUrl` apar la validare ca „Unrecognized field”; sunt câmpuri de listare și rămân.
+- Limite: cel mult 512 fișiere, fișiere text sub 256 KiB, fișier de plugin sub 5 MiB, repo sub 50 MiB arhivat.
+- Server MCP la distanță doar cu `https://`; niciun secret în fișiere.
+- Rezultatele verificărilor: Blocks (nu poți trimite), Will be refused (versiunea e refuzată după trimitere), Policy hold (o citește un om), Warning, Note.
+- Scanarea de siguranță caută trimiteri de date nedeclarate, cod ascuns și schimbări de permisiuni. Tot ce face pluginul se descrie în README.
+- Data handling întreabă: date personale (citite sau stocate), trimiteri către alte servicii decât conectorii declarați, cât se păstrează datele, dacă e pentru sub 18 ani.
+- Versiuni noi: directorul verifică ramura urmărită periodic (în portal scria „about every 6 hours”) sau la push, dacă e legată aplicația Claude GitHub. „Auto-publish passing versions” publică singur versiunile care trec.
+- O versiune nouă refuzată nu atinge versiunea publicată. Contestația („Appeal this decision”) se face o singură dată pe decizie și **înainte** de a edita sau retrimite.
+
+### Conector MCP (Submit new > MCP connector)
+
+- Se pornește de la un conector adăugat în Claude cu adresa de **producție** și conectat. Lista de unelte se citește din contul celui care trimite, deci în producție trebuie să existe cel puțin un site cu pachetele dorite pornite.
+- Listing: nume până la 100 de caractere, one-liner până la 200, descriere până la 2000, 1-5 categorii, documentație, politică de confidențialitate, suport. Slug-ul e definitiv după publicare.
+- Fiecare unealtă **trebuie** să aibă `annotations.title` și hint-ul potrivit (`readOnlyHint: true` la citire, `destructiveHint: true` la modificare sau ștergere).
+- Descrierile uneltelor spun ce face unealta, nu cum să se poarte Claude: „Describe what the tool does, and don't tell Claude how to behave.” Fără îndemnuri de tip „ask the person”, fără trimiteri la alte unelte, fără text ascuns.
+- Fiecare unealtă se încearcă înainte de trimitere (MCP Inspector sau conector în Claude); pasul Test & launch cere confirmarea.
+- Compliance are șapte bife obligatorii: ghidurile, API proprii, fără transfer de bani, fără generare de imagini/video/audio cu AI, descrieri fără instrucțiuni, fără colectare de date din conversație peste necesar, documentație publică.
+- Politica de confidențialitate lipsă sau incompletă duce la respingere imediată.
+- Pentru conectorii cu autentificare, recenzentul cere pe email acces de test. Escaladări: mcp-review@anthropic.com.
+
+## Starea trimiterilor AITEH (24.12.2026)
+
+- `aiteh-social`: publicat ca plugin și ca conector MCP (`social.aitehglobal.com`). O versiune mai nouă a pluginului a fost refuzată de politica directorului; motivul nu a fost încă citit („See what to fix”).
+- `aiteh-wordpress`: pluginul e validat în portal (0.1.2), netrimis. Conectorul `https://accounts.aitehglobal.com/mcp/wordpress` e în curs de trimitere și așteaptă două reparații: `annotations.title` în gateway-ul din Accounts și descrieri fără îndemnuri în `aiteh-mcp`.
+- Paginile conectorului WordPress: https://aiteh.net/wordpress-connector (documentație) și https://aiteh.net/wordpress-connector/privacy-policy.

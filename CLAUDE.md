@@ -61,5 +61,6 @@ Pași: Source (repo, calea pluginului, ramura sau tag-ul, apoi Validate), Conten
 ## Starea trimiterilor AITEH (24.12.2026)
 
 - `aiteh-social`: publicat ca plugin și ca conector MCP (`social.aitehglobal.com`). O versiune mai nouă a pluginului a fost refuzată de politica directorului; motivul nu a fost încă citit („See what to fix”).
-- `aiteh-wordpress`: pluginul e validat în portal (0.1.2), netrimis. Conectorul `https://accounts.aitehglobal.com/mcp/wordpress` e în curs de trimitere și așteaptă două reparații: `annotations.title` în gateway-ul din Accounts și descrieri fără îndemnuri în `aiteh-mcp`.
+- `aiteh-wordpress`, conectorul MCP `https://accounts.aitehglobal.com/mcp/wordpress`: publicat în director pe 24.12.2026. A fost publicat cu sugestia „Missing title annotation” deschisă la toate uneltele și cu îndemnuri de comportament în descrierile din `aiteh-mcp`; cele două reparații (în gateway-ul din Accounts și în `aiteh-mcp`) rămân de făcut, fiindcă criteriile le cer.
+- `aiteh-wordpress`, pluginul: trimis pe 24.12.2026 din acest repo, folderul `plugins/aiteh-wordpress`, ramura `main` (versiunea 0.1.2). Scanarea de siguranță a trecut; verificarea de politică a directorului era în curs. Repo-ul și folderul nu se mai pot schimba.
 - Paginile conectorului WordPress: https://aiteh.net/wordpress-connector (documentație) și https://aiteh.net/wordpress-connector/privacy-policy.

@@ -42,7 +42,8 @@ Alte limite de acum:
 - **Ce vine înapoi:** conținutul site-ului tău (articole, pagini, produse, comenzi, versiuni), pe care Claude îl folosește în conversație. Comenzile pot conține date personale ale clienților; agenții le arată doar când sarcina le cere.
 - **Autentificarea** se face cu contul AITEH, prin OAuth, în browser. Pluginul nu vede parola.
 - **Jurnalul:** fiecare apel se scrie în jurnalul site-ului, pe numele tău, și se păstrează 90 de zile.
-- Politica de confidențialitate AITEH: https://aiteh.net/ro/politica-de-confidentialitate
+- Politica de confidențialitate a conectorului: https://aiteh.net/ro/conector-wordpress/politica-de-confidentialitate
+- Documentația conectorului: https://aiteh.net/ro/conector-wordpress
 
 ## Instalare
 
@@ -156,7 +157,8 @@ Other current limits:
 - **What comes back:** your site's content (posts, pages, products, orders, versions), which Claude uses in the conversation. Orders can hold customers' personal data; the agents show it only when the task needs it.
 - **Sign-in** is with your AITEH account, through OAuth, in the browser. The plugin never sees your password.
 - **The log:** every call is written to the site's log, under your name, and kept for 90 days.
-- AITEH privacy policy: https://aiteh.net/privacy-policy
+- The connector's privacy policy: https://aiteh.net/wordpress-connector/privacy-policy
+- The connector's documentation: https://aiteh.net/wordpress-connector
 
 ## Installation
 

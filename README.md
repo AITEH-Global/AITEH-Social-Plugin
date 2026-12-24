@@ -6,7 +6,7 @@ Marketplace-ul de pluginuri AITEH și pluginul **`aiteh-social`**: agenții de s
 
 Un singur plugin pentru toți clienții. Pluginul nu conține nicio valoare de brand: la pornire, fiecare agent cere profilul brandului ales cu unealta MCP `get_brand_profile` și lucrează după el (culori, fonturi, logo, outro, stilul tăieturilor, ton, rețele, frecvență).
 
-Marketplace-ul mai conține pluginul **`aiteh-wordpress`**: patru agenți (redactor de conținut, manager de magazin WooCommerce, sănătatea site-ului, SEO) pentru site-urile WordPress administrate de AITEH, prin conectorul AITEH WordPress. Descrierea lui e în `plugins/aiteh-wordpress/README.md`, iar scenariile de test în `tests/aiteh-wordpress/scenarii.md`.
+Marketplace-ul mai conține pluginul **`aiteh-wordpress`**: patru agenți (redactor de conținut, manager de magazin WooCommerce, sănătatea site-ului, SEO) pentru site-urile WordPress administrate de AITEH, prin conectorul AITEH WordPress. Descrierea lui e în `plugins/aiteh-wordpress/README.md`, iar scenariile de test în `tests/aiteh-wordpress/scenarii.md`. Se instalează ca `aiteh-social`, din același marketplace, cu numele `aiteh-wordpress@aiteh-plugins`; apoi omul se conectează la conectorul „aiteh-wordpress” cu contul AITEH.
 
 ## Ce face
 

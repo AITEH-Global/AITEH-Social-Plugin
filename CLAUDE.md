@@ -58,6 +58,28 @@ Pași: Source (repo, calea pluginului, ramura sau tag-ul, apoi Validate), Conten
 - Politica de confidențialitate lipsă sau incompletă duce la respingere imediată.
 - Pentru conectorii cu autentificare, recenzentul cere pe email acces de test. Escaladări: mcp-review@anthropic.com.
 
+### Verificarea de politică a textului (a refuzat aiteh-wordpress 0.1.2 pe 24.12.2026)
+
+Verificarea e automată, caută cuvinte și se aplică tuturor fișierelor din folderul pluginului, inclusiv README și `plugin.json`. În folderul unui plugin nu se scriu:
+
+- pași de instalare, comenzi de terminal sau de descărcare, nume de manageri de pachete, blocuri de cod cu comenzi;
+- variabile de tip `$NUME` și `${...}`;
+- nume de fișiere de setări, de secrete, de hook-uri sau de agenți (de exemplu fișierul de conectori al pluginului, manifestul, `CLAUDE.md`);
+- opțiuni de linie de comandă ale Claude Code, comenzi cu slash, pași care pornesc alt agent AI;
+- coduri de caractere HTML și linkuri care nu sunt `[text](adresă)` simple.
+
+Adresele web nu opresc un plugin nou. După publicare pot opri o actualizare, dacă nu stau doar în README-ul pluginului, în changelog, în licență sau în câmpuri de link din manifest. Deci: fără adrese web în skill-uri.
+
+Modelul de README care a trecut e cel de la `aiteh-social`: ce face, cerințe, ce rulează, trimite și aduce, confidențialitate, un rezumat în română. Instrucțiunile de instalare și notele pentru echipă stau în afara folderului pluginului (README-ul repo-ului și acest fișier).
+
+## aiteh-wordpress: cum e construit
+
+- `skills/reguli-comune` ține regulile tuturor agenților și catalogul uneltelor, într-un singur loc. Un agent nu le repetă și nu le slăbește.
+- Un agent nou = un folder nou în `skills/`, cu o singură responsabilitate, „Step 0” care încarcă regulile comune, uneltele lui, fluxul și ce livrează. Se adaugă în secțiunea 12 din regulile comune și în README-ul pluginului.
+- O unealtă nouă în `aiteh-mcp` = un rând nou în catalogul din regulile comune (secțiunea 10) și pașii din agentul care o folosește.
+- Instrucțiunile din skill-uri sunt în engleză; descrierile skill-urilor sunt în română și engleză.
+- Scenariile de test: `tests/aiteh-wordpress/scenarii.md`.
+
 ## Starea trimiterilor AITEH (24.12.2026)
 
 - `aiteh-social`: publicat ca plugin și ca conector MCP (`social.aitehglobal.com`). O versiune mai nouă a pluginului a fost refuzată de politica directorului; motivul nu a fost încă citit („See what to fix”).

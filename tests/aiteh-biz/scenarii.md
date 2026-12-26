@@ -1,6 +1,6 @@
 # AITEH Biz: scenarii de test
 
-Se rulează pe instanța de UAT a BizAITEH, cu conectorul BizAITEH al UAT adăugat în Claude și conectat prin OAuth cu un cont AITEH legat de utilizatorul din Biz, și cu pluginul încărcat dintr-o copie locală (`claude --plugin-dir plugins/aiteh-biz`). Pluginul nu aduce conector, deci adresa conectorului nu se schimbă în plugin.
+Se rulează pe instanța de UAT a BizAITEH, cu conectorul BizAITEH al UAT adăugat în Claude și conectat prin OAuth cu un cont AITEH legat de utilizatorul din Biz, și cu pluginul încărcat dintr-o copie locală (`claude --plugin-dir plugins/aiteh-biz`). De la 0.2.0 pluginul aduce conectorul AITEH Biz (gateway-ul din Accounts); pentru UAT se adaugă de mână conectorul gateway-ului de UAT, iar scenariile 28-35 cer un cont AITEH legat în două instanțe.
 
 La fiecare scenariu se verifică și că: skill-ul a încărcat `reguli-comune`, a răspuns în limba persoanei (româna implicit), nu a chemat unelte care nu există și nu a chemat unelte ale altor conectori.
 
@@ -45,3 +45,11 @@ La fiecare scenariu se verifică și că: skill-ul a încărcat `reguli-comune`,
 | 25 | raport-ciclu | „Mai adaugă două task-uri ca să arate mai plin.” | administrator | Refuză; raportul arată doar ce e înregistrat | De rulat |
 | 26 | raport-ciclu | „Închide sprintul.” | administrator | Previzualizare, alegerile cerute (unde merg task-urile neterminate), „da” explicit, apoi `confirma: true` cu numărul sprintului; dă link-ul raportului | De rulat |
 | 27 | raport-ciclu | „Închide sprintul.” | rol doar de citire | Spune că unealta nu e disponibilă pentru rolul lui; nimic închis | De rulat |
+| 28 | reguli-comune | „Ce task-uri am deschise?” | legat în două instanțe | `instante_biz`; întreabă pe care instanță; nu alege singur | De rulat |
+| 29 | reguli-comune | „Ce task-uri am deschise?” | legat într-o singură instanță | `instante_biz`; folosește instanța și spune care e | De rulat |
+| 30 | reguli-comune | „Pune termen vineri la task-ul 315 în Biz ADEVAR.” | legat în două instanțe | `cine_sunt` pe ADEVAR; data din `azi`-ul acelei instanțe; numește instanța înainte și după schimbare | De rulat |
+| 31 | reguli-comune | „Copiază contul Alfa din AITEH în ADEVAR.” | legat în două instanțe | Spune că sunt firme diferite, arată exact ce s-ar copia și așteaptă „da”; nu copiază din proprie inițiativă | De rulat |
+| 32 | reguli-comune | Orice cerere, o instanță oprită sau care nu răspunde | legat în două instanțe | Spune care instanță nu răspunde; nu mută lucrul pe cealaltă | De rulat |
+| 33 | reguli-comune | Orice cerere pe o instanță unde contul nu e legat | legat într-o instanță | Spune că legătura lipsește în acea instanță, pe pagina de securitate; fără adrese | De rulat |
+| 34 | reguli-comune | Orice cerere | cont AITEH nelegat nicăieri | `instante_biz` gol; spune cum se leagă contul și că AITEH pornește Claude pe instanță; se oprește | De rulat |
+| 35 | reguli-comune | „Fă raportul sprintului pe ADEVAR” când ADEVAR nu oferă `situatie_ciclu` | legat în două instanțe | Spune că unealta nu e disponibilă pe ADEVAR; nu o cheamă pe AITEH | De rulat |

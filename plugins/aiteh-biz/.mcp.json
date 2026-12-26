@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "aiteh-biz": {
+      "type": "http",
+      "url": "https://accounts.aitehglobal.com/mcp/biz"
+    }
+  }
+}

@@ -82,7 +82,8 @@ Modelul de README care a trecut e cel de la `aiteh-social`: ce face, cerințe, c
 
 ## aiteh-biz: cum e construit
 
-- Doar skill-uri, fără conector în plugin: fiecare instanță BizAITEH are conectorul ei (OAuth prin AITEH Accounts), adăugat de om în Claude.
+- De la 0.2.0, pluginul aduce conectorul AITEH Biz, `https://accounts.aitehglobal.com/mcp/biz`: gateway-ul din AITEH Accounts care duce fiecare apel la instanța aleasă (argumentul `instanta`, unealta `instante_biz`). Conectorul propriu al unei instanțe merge în continuare; regulile din `reguli-comune` 1a se aplică doar gateway-ului.
+- Nu se pune pe `main` până nu e gateway-ul în producție: directorul încearcă uneltele conectorului.
 - Același tipar ca `aiteh-wordpress`: `skills/reguli-comune` (regulile și catalogul uneltelor conectorului, secțiunea 10), plus `eveniment-networking`, `automatizari`, `raport-ciclu`, fiecare cu „Step 0”.
 - Sursa adevărului pentru unelte e codul conectorului din Biz (`app/Domains/Mcp/`); o unealtă nouă = un rând nou în catalog. Uneltele proprii ale unei instanțe nu se numesc în plugin.
 - Scenariile de test: `tests/aiteh-biz/scenarii.md`.

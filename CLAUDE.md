@@ -1,6 +1,6 @@
 # Pluginurile AITEH pentru Claude: reguli de lucru
 
-Repo-ul ține marketplace-ul `aiteh-plugins` și pluginurile `aiteh-social` și `aiteh-wordpress`. Notele de mai jos sunt pentru oricine (om sau Claude) schimbă ceva aici.
+Repo-ul ține marketplace-ul `aiteh-plugins` și pluginurile `aiteh-social`, `aiteh-wordpress` și `aiteh-biz`. Notele de mai jos sunt pentru oricine (om sau Claude) schimbă ceva aici.
 
 ## Ramuri
 
@@ -79,6 +79,13 @@ Modelul de README care a trecut e cel de la `aiteh-social`: ce face, cerințe, c
 - O unealtă nouă în `aiteh-mcp` = un rând nou în catalogul din regulile comune (secțiunea 10) și pașii din agentul care o folosește.
 - Instrucțiunile din skill-uri sunt în engleză; descrierile skill-urilor sunt în română și engleză.
 - Scenariile de test: `tests/aiteh-wordpress/scenarii.md`.
+
+## aiteh-biz: cum e construit
+
+- Doar skill-uri, fără conector în plugin: fiecare instanță BizAITEH are conectorul ei (OAuth prin AITEH Accounts), adăugat de om în Claude.
+- Același tipar ca `aiteh-wordpress`: `skills/reguli-comune` (regulile și catalogul uneltelor conectorului, secțiunea 10), plus `eveniment-networking`, `automatizari`, `raport-ciclu`, fiecare cu „Step 0”.
+- Sursa adevărului pentru unelte e codul conectorului din Biz (`app/Domains/Mcp/`); o unealtă nouă = un rând nou în catalog. Uneltele proprii ale unei instanțe nu se numesc în plugin.
+- Scenariile de test: `tests/aiteh-biz/scenarii.md`.
 
 ## Starea trimiterilor AITEH (24.12.2026)
 

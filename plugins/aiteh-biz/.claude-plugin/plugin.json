@@ -1,0 +1,21 @@
+{
+  "name": "aiteh-biz",
+  "displayName": "AITEH Biz",
+  "version": "0.1.0",
+  "description": "Teaches Claude to work correctly with your BizAITEH instance (AITEH's ERP and CRM): accounts, opportunities, projects, tasks, sprints, tags and automated follow-up messages, a networking event end to end and client reports for a sprint or a maintenance month. It works through the BizAITEH connector of your instance, with your Biz permissions, and changes nothing without telling you first. / Îl învață pe Claude să lucreze corect cu instanța ta BizAITEH: conturi, oportunități, proiecte, task-uri, sprinturi, etichete și mesaje automate, un eveniment de networking de la cap la coadă și rapoartele pentru client.",
+  "author": {
+    "name": "AITEH"
+  },
+  "homepage": "https://www.aitehglobal.com",
+  "repository": "https://github.com/AITEH-Global/AITEH-Social-Plugin",
+  "supportUrl": "https://www.aitehglobal.com/en/contact",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "erp",
+    "crm",
+    "opportunities",
+    "projects",
+    "automations",
+    "networking"
+  ]
+}

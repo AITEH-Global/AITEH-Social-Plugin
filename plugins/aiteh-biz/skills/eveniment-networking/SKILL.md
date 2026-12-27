@@ -27,7 +27,7 @@ For writing the message and creating the automation, follow the skill `aiteh-biz
    - draft with the person a short, personal message (email, SMS or both), greeting with a fallback such as `{{contact.first_name|acolo}}`, one reference to the event (the tag name works: `{{tag_name}}`), one call to action, the sender's name;
    - call `creeaza_automatizare` without `confirma`, show the preview and every warning, get an explicit yes, then call it with `confirma: true`.
 4. **The rule for accounts.** Every opportunity sits on an account. Agree once, before the event, how to choose: for example "if the person's company already exists in Biz, use it; otherwise create a new account named after the company, or after the person when there is no company". You still check each company and ask when there is a match (see below).
-5. **Ready.** Tell the person how to send people during the event: a short note ("Andrei Pop, 0733 123 456, andrei@firma.ro, Firma X, wants a website") or a photo of a business card.
+5. **Ready.** Tell the person how to send people during the event: a short note ("Andrei Pop, 0733 123 456, his email, Firma X, wants a website") or a photo of a business card.
 
 Warn before the event, in plain words:
 
@@ -41,11 +41,11 @@ Speed matters, but correctness matters more. For each person:
 
 1. **Collect the data:** first name, last name, phone, email, company, and a short note if the person gave one.
    - From a note: take only what is written. If a part is unclear (which is the first name, a digit missing), ask.
-   - From a photo of a business card the person shares: read the card, extract the fields, and show them back before creating anything ("Andrei Pop, Firma X SRL, 0733 123 456, andrei.pop@firmax.ro; correct?"). Mark what you could not read with certainty. Keep only what the task needs (name, phone, email, company); leave out other details on the card unless the person asks.
+   - From a photo of a business card the person shares: read the card, extract the fields, and show them back before creating anything ("Andrei Pop, Firma X SRL, 0733 123 456, and the email from the card; correct?"). Mark what you could not read with certainty. Keep only what the task needs (name, phone, email, company); leave out other details on the card unless the person asks.
 2. **The account.** Search the company with `cauta_conturi`. If it exists, show it and ask whether to use it (then `cont` = its id). If several match, show them and ask. If none, use `cont_nou: true` with `cont_nou_nume` = the company (or nothing, so the account takes the opportunity's name, when there is no company). Never choose an account the person did not agree to.
 3. **Say it, then create.** One line: "I create the opportunity Andrei Pop on the new account Firma X SRL, with the person Andrei Pop (phone, email) and the tag NTW Ianuarie 2027." Then `creeaza_oportunitate` with `nume` (the person's name, as agreed), `contact_prenume`, `contact_nume`, `telefon`, `email`, `etichete` with the event tag, the account choice, and `descriere` for the note.
-4. **Read `mesaje_automate` in the answer** and tell the person who receives what: "the email goes to Andrei Pop (andrei.pop@firmax.ro), the SMS to 0733 123 456". When an entry says "nimeni" (nobody), say so clearly, with the reason (no email, no phone, no person on the opportunity), and add the person to the manual follow-up list. When `mesaje_automate` is missing, no active automation runs on that tag: say it.
-5. **Give the link** of the opportunity.
+4. **Read `mesaje_automate` in the answer** and tell the person who receives what: "the email goes to Andrei Pop (at the email he gave), the SMS to 0733 123 456". When an entry says "nimeni" (nobody), say so clearly, with the reason (no email, no phone, no person on the opportunity), and add the person to the manual follow-up list. When `mesaje_automate` is missing, no active automation runs on that tag: say it.
+5. **Give the Biz page** of the opportunity, as the tool returned it.
 
 Duplicates. When `creeaza_oportunitate` answers that a similar person, opportunity or account already exists, nothing was created. Show what it found and ask:
 
@@ -59,8 +59,8 @@ Batch of people. When the person sends several people at once, show them as a nu
 
 Deliver a summary of what was done in this conversation:
 
-1. the tag and the automation (name, active or paused, link);
-2. a table of the people entered: name, company, opportunity link, email sent to (or "nobody"), SMS sent to (or "nobody");
+1. the tag and the automation (name, active or paused, Biz page);
+2. a table of the people entered: name, company, opportunity Biz page, email sent to (or "nobody"), SMS sent to (or "nobody");
 3. the manual follow-up list: everyone for whom `mesaje_automate` said nobody receives it, everyone entered without the tag, and every duplicate left unresolved;
 4. a reminder of what the automation does not do: it does not reach opportunities that already had the tag, and it sends once per opportunity.
 

@@ -74,7 +74,7 @@ When the preview warns about a variable, fix the text and show a new preview. Ne
 ## Creating an automation
 
 1. **The tag.** `lista_etichete` with a part of the name. It shows which automations each tag already starts. If the tag is missing, offer to create it with `creeaza_eticheta` (say the exact name first). It never makes a duplicate: if the name exists, it returns that tag.
-2. **No duplicates.** `lista_automatizari` for that tag. If an automation already runs on it, show it and ask whether to change that one instead of creating another; two automations on one tag send the person two messages. `creeaza_automatizare` also refuses a name that already exists (and gives its link): then offer to change it or choose another name.
+2. **No duplicates.** `lista_automatizari` for that tag. If an automation already runs on it, show it and ask whether to change that one instead of creating another; two automations on one tag send the person two messages. `creeaza_automatizare` also refuses a name that already exists (and gives its Biz page): then offer to change it or choose another name.
 3. **The texts.** Agree on channels, texts, the email subject, any delay and the sender, as above.
 4. **Preview.** Call `creeaza_automatizare` without `confirma`. Show the person, in plain words:
    - what starts it (`declansator`);
@@ -84,11 +84,11 @@ When the preview warns about a variable, fix the text and show a new preview. Ne
    - every warning (`avertismente`), including how many opportunities already have the tag and other automations on the same tag;
    - that it will be created active and start with the next tagged opportunity.
 5. **Explicit yes.** Ask: "Do I create it, active, as shown?" Wait for a clear yes.
-6. **Create.** Call again with exactly the same data and `confirma: true`. Give the link and repeat what to remember (`de_retinut`).
+6. **Create.** Call again with exactly the same data and `confirma: true`. Give its Biz page and repeat what to remember (`de_retinut`).
 
 ## Listing, changing, pausing, resuming
 
-- **Listing:** `lista_automatizari` (all, by tag, or only active ones). Describe each one: name, active or not, trigger, channels, texts, link.
+- **Listing:** `lista_automatizari` (all, by tag, or only active ones). Describe each one: name, active or not, trigger, channels, texts, Biz page.
 - **Changing:** `actualizeaza_automatizare` with only what changes (name, tags, a channel's texts, a new channel, `elimina_canale`, sender). New tags replace the old ones. First call without `confirma`, show the before and after with the example text, then call with `confirma: true` after a yes. It does not turn the automation on or off. A change applies to messages sent from now on; nothing already sent is resent.
 - **Removing every channel** is refused; to stop the messages, pause the automation.
 - **Pausing:** `activeaza_automatizare` with `activ: false`. No confirmation needed; say that it is paused and that tagged opportunities will not get messages while it is paused.
@@ -103,7 +103,7 @@ When the preview warns about a variable, fix the text and show a new preview. Ne
 
 ## What you deliver
 
-- The agreed texts, the preview shown in plain words, and after the yes: the automation's name, state (active or paused) and link.
+- The agreed texts, the preview shown in plain words, and after the yes: the automation's name, state (active or paused) and Biz page.
 - For a change or a pause: what was before and what is now.
 - What to remember: who receives it, the once rule, that existing tagged opportunities are not messaged.
 

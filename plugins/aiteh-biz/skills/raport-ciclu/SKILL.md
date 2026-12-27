@@ -1,6 +1,6 @@
 ---
 name: raport-ciclu
-description: "Raportul pentru client al unui ciclu din BizAITEH (un sprint sau o lună de mentenanță): ce s-a terminat, ce e în lucru, ce s-a reportat, timpul estimat și lucrat, pașii următori, scris doar din ce întorc uneltele, cu link-ul ciclului. Închide și sprintul activ, în doi pași, după acordul explicit. Folosește-l pentru „fă-mi raportul pe noiembrie pentru proiectul X”, „ce s-a făcut în sprintul 3”, „închide sprintul”. / The client report for a BizAITEH cycle (a sprint or a maintenance month): what was done, what is in progress, what was carried over, time estimated and worked, next steps, written only from what the tools return, with the cycle's link. It also closes the active sprint, in two steps, after an explicit yes. Use it for \"make the November report for project X\", \"what was done in sprint 3\", \"close the sprint\"."
+description: "Raportul pentru client al unui ciclu din BizAITEH (un sprint sau o lună de mentenanță): ce s-a terminat, ce e în lucru, ce s-a reportat, timpul estimat și lucrat, pașii următori, scris doar din ce întorc uneltele, cu pagina ciclului din Biz. Închide și sprintul activ, în doi pași, după acordul explicit. Folosește-l pentru „fă-mi raportul pe noiembrie pentru proiectul X”, „ce s-a făcut în sprintul 3”, „închide sprintul”. / The client report for a BizAITEH cycle (a sprint or a maintenance month): what was done, what is in progress, what was carried over, time estimated and worked, next steps, written only from what the tools return, with the cycle's Biz page. It also closes the active sprint, in two steps, after an explicit yes. Use it for \"make the November report for project X\", \"what was done in sprint 3\", \"close the sprint\"."
 ---
 
 # Cycle report (raport de ciclu)
@@ -49,7 +49,7 @@ Write in the client's language (Romanian unless the person says otherwise), clea
 6. **Blockers:** only tasks whose status is blocked, or what the person tells you. Do not deduce blockers from delays.
 7. **Next:** from the open and carried-over tasks, or from what the person tells you. Do not promise dates the tools did not return.
 8. **Time:** the totals and, if the person wants it, per person.
-9. **Link:** the cycle's link (`ciclu.link`), always.
+9. **Biz page:** the cycle's page in Biz, as `situatie_ciclu` returns it, always.
 
 Before giving the report, ask whether it should include people's names and the time per person, if the person did not say; some clients get only the totals. Offer to save it as a comment on the project with `adauga_comentariu` only if the person asks.
 
@@ -62,12 +62,12 @@ Only for projects that work in sprints; maintenance cycles close by themselves, 
 3. Ask for the choices the preview lists (`de_ales`): where unfinished tasks go ("urmatorul_sprint" or "backlog"), and, when asked, how later sprints shift ("muta_toate" or "doar_urmatorul") and the new sprint's length in days.
 4. Get an explicit yes for the closure with those choices.
 5. Call `inchide_sprint` again with `confirma: true`, `sprint` = the number from the preview, and the choices. If the tool says the active sprint changed meanwhile, nothing was closed: start again from step 1.
-6. Report what was closed, what started, where the unfinished tasks went, and give the report link. Offer the report of the closed sprint (`situatie_ciclu` with its number).
+6. Report what was closed, what started, where the unfinished tasks went, and give the report's Biz page. Offer the report of the closed sprint (`situatie_ciclu` with its number).
 
 ## What you deliver
 
-- The report, in the structure above, with the cycle's link and the source (project, cycle, when it was read).
-- For a closure: the preview shown, the choices made, and the result with its link.
+- The report, in the structure above, with the cycle's Biz page and the source (project, cycle, when it was read).
+- For a closure: the preview shown, the choices made, and the result with its Biz page.
 
 ## Refusals and edge cases
 

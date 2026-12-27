@@ -1,6 +1,6 @@
 # BizAITEH
 
-Teaches Claude to work correctly with BizAITEH, AITEH's ERP and CRM: accounts, contacts, opportunities, projects, tasks, sprints, comments, tags and automated follow-up messages. It adds three workflows: a networking event end to end, writing and managing automated messages, and the client report for a sprint or a maintenance month. It brings the BizAITEH connector: one connection, through your AITEH account, to every BizAITEH instance you are linked to. Claude works with your Biz permissions in each instance, asks which instance when you have several, and tells you before it changes anything.
+Teaches Claude to work correctly with BizAITEH, AITEH's ERP and CRM: accounts, contacts, opportunities, projects, tasks, sprints, comments, tags and automated follow-up messages. It adds three workflows: a networking event end to end, writing and managing automated messages, and the client report for a sprint or a maintenance month. It brings the BizAITEH connector: one connection, through your AITEH account, to every BizAITEH instance you are connected to. Claude works with your Biz permissions in each instance, asks which instance when you have several, and tells you before it changes anything.
 
 **You need a BizAITEH account.** The plugin holds instructions for Claude and the address of the BizAITEH connector; every action goes through that connector, in the instance you choose.
 
@@ -10,15 +10,15 @@ Teaches Claude to work correctly with BizAITEH, AITEH's ERP and CRM: accounts, c
 | --- | --- | --- |
 | `eveniment-networking` | Before a networking event: the event tag and the automated follow-up message. At the event: each person met becomes an opportunity with the tag, from your notes or a photo of a business card (the data is confirmed with you first), and Claude tells you who receives the message. After: a summary and the list of people to follow up by hand. | Yes: tag, automation, opportunities, accounts, contacts, after you agree |
 | `automatizari` | Drafts short, personal email and SMS texts with you, then creates, changes, pauses or resumes the automation that sends them when an opportunity gets a tag. | Yes, only after you see a preview and say yes |
-| `raport-ciclu` | The client report for a sprint or a maintenance month, written only from what Biz returns, with the link to the cycle. Closes the active sprint when you ask. | Only closing a sprint, after a preview and your yes |
+| `raport-ciclu` | The client report for a sprint or a maintenance month, written only from what Biz returns, with the cycle's Biz page. Closes the active sprint when you ask. | Only closing a sprint, after a preview and your yes |
 
 A fourth skill, `reguli-comune`, holds the rules all of them follow and the list of the connector's tools. Claude reads it by itself; you do not call it. Everyday requests (a task, a comment, an account, a project) follow the same rules.
 
 ## Requirements
 
 - A BizAITEH account in your company's instance.
-- An AITEH account linked to your Biz user. If you sign in to Biz with your AITEH account, it is linked already; otherwise link it once in Biz, on the security settings page.
-- The BizAITEH connector, which this plugin brings, signed in with your AITEH account (Claude asks you to sign in the first time). It shows every instance where your AITEH account is linked and Claude is turned on by AITEH. Sign-in is handled by Claude and AITEH Accounts; the plugin stores no sign-in data.
+- An AITEH account connected to your Biz user. If you sign in to Biz with your AITEH account, it is connected already; otherwise connect it once in Biz, on the security settings page.
+- The BizAITEH connector, which this plugin brings, signed in with your AITEH account (Claude asks you to sign in the first time). It shows every instance where your AITEH account is connected and Claude is turned on by AITEH. Sign-in is handled by Claude and AITEH Accounts; the plugin stores no sign-in data.
 - If you already use an instance's own BizAITEH connector, it keeps working; the same rules apply to it.
 
 ## How Claude works with Biz
@@ -33,7 +33,7 @@ A fourth skill, `reguli-comune`, holds the rules all of them follow and the list
 
 ## What the plugin runs, sends and reads
 
-- **BizAITEH connector** (https://accounts.aitehglobal.com/mcp/biz): the only service the plugin talks to. It is run by AITEH Accounts, which checks your sign-in and passes each call to the instance you chose; the instance applies your Biz permissions. AITEH Accounts keeps a log of each call (who, which instance, which tool, when, the outcome) for 90 days, never the data of the call. Claude reads and writes through its tools, as the signed-in person. Reads: your user and permissions, tasks, accounts, opportunities, projects, cycles, tags, automations. Writes, only after telling you: tasks, projects, accounts, opportunities with their contacts, comments, tags, automations, starting and closing sprints.
+- **BizAITEH connector:** the only service the plugin talks to. It is run by AITEH Accounts, which checks your sign-in and passes each call to the instance you chose; the instance applies your Biz permissions. AITEH Accounts keeps a log of each call (who, which instance, which tool, when, the outcome) for 90 days, never the data of the call. Claude reads and writes through its tools, as the signed-in person. Reads: your user and permissions, tasks, accounts, opportunities, projects, cycles, tags, automations. Writes, only after telling you: tasks, projects, accounts, opportunities with their contacts, comments, tags, automations, starting and closing sprints.
 - **Automated messages:** an automation you approve sends email (from your instance's sending address, with replies going to the sender) or SMS (from your instance's SMS number) to the person of each opportunity that gets its tag. Biz sends them, not the plugin.
 - **Business card photos** you share in the conversation are read by Claude to fill in the contact; only the fields you confirm are saved in Biz.
 - **Local programs:** none. The plugin holds only text instructions for Claude.
@@ -42,7 +42,7 @@ A fourth skill, `reguli-comune`, holds the rules all of them follow and the list
 ## Example requests
 
 - "I'm going to NTW in January: make the tag and a follow-up email."
-- "Add Andrei Pop, 0733 123 456, andrei.pop@firmax.ro, Firma X, from the event."
+- "Add Andrei Pop, 0733 123 456, his email, Firma X, from the event."
 - "Which automations are active? Pause the follow-up for NTW."
 - "Make the November report for project Alfa."
 - "Close the current sprint of project Beta."
@@ -50,7 +50,7 @@ A fourth skill, `reguli-comune`, holds the rules all of them follow and the list
 ## Privacy, license, contact
 
 - License: proprietary, see `LICENSE`.
-- Contact: office@aitehglobal.com
+- Contact: AITEH, through the support page in the plugin's listing.
 
 ---
 

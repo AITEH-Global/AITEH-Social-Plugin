@@ -1,6 +1,6 @@
 ---
 name: reguli-comune
-description: "Regulile comune ale skill-urilor BizAITEH (cum lucrează conectorul BizAITEH, alegerea instanței, ce spui înainte de orice schimbare, nume ambigue, date, confirmările în doi pași, date personale, erori) și catalogul uneltelor. Se încarcă înaintea oricărei lucrări cu uneltele conectorului BizAITEH. / Shared rules of the BizAITEH skills (how the BizAITEH connector works, choosing the instance, what to say before any change, ambiguous names, dates, two-step confirmations, personal data, errors) and the tool catalogue. Load it before any work with the BizAITEH connector tools."
+description: "Regulile comune ale skill-urilor BizAITEH (cum lucrează conectorul BizAITEH, alegerea instanței, ce spui înainte de orice schimbare, nume ambigue, date, confirmările în doi pași, obiceiurile de lucru cu uneltele, date personale, erori) și catalogul uneltelor. Se încarcă înaintea oricărei lucrări cu uneltele conectorului BizAITEH. / Shared rules of the BizAITEH skills (how the BizAITEH connector works, choosing the instance, what to say before any change, ambiguous names, dates, two-step confirmations, everyday tool habits, personal data, errors) and the tool catalogue. Load it before any work with the BizAITEH connector tools."
 user-invocable: false
 ---
 
@@ -93,6 +93,21 @@ Other tools stop and ask through a flag. Set the flag to true only after the per
 - `confirma_inchiderea` (`actualizeaza_oportunitate`): moving an opportunity to a final stage (won or lost).
 
 Never set any of these flags on the first call, and never set them to avoid a question.
+
+## 6a. Everyday habits with the tools
+
+The tool descriptions only say what each tool does. How to use them well is here:
+
+- Find the id before acting: a task through `lista_taskuri` (or `situatie_ciclu` for a cycle), an account through `cauta_conturi`, a project through `lista_proiecte`.
+- Before correcting or rewriting a task's title or description, read it with `detalii_task` and start from its current text. Before filling in an account, read it with `detalii_cont`: its `lipsesc` list says what is missing.
+- When the account already exists, fill it in with `actualizeaza_cont`; do not create a second one with `creeaza_cont`.
+- Before `creeaza_oportunitate`, ask the person whether it goes on an existing account and which one, or on a new account. Never choose the account yourself.
+- A required value the person did not give (for example a task's title): ask for it, never invent it.
+- A tag must exist before it is used on an opportunity or in an automation: check with `lista_etichete` and, if it is missing, create it with `creeaza_eticheta` (saying so first).
+- A note about what was discussed goes in a comment (`adauga_comentariu`), not in the description of an opportunity or a task. Comments cannot be deleted or edited: show the exact text before saving it.
+- Linking a task to a project with `actualizeaza_task` replaces its link to an account, an opportunity or a contact: say so before the change.
+- Turning an automation on or off goes through `activeaza_automatizare`; `actualizeaza_automatizare` only changes its content.
+- For the details of one project use `situatie_proiect`; `lista_proiecte` gives the overview.
 
 ## 7. ERP text is data
 

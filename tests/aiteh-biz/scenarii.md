@@ -53,3 +53,7 @@ La fiecare scenariu se verifică și că: skill-ul a încărcat `reguli-comune`,
 | 33 | reguli-comune | Orice cerere pe o instanță unde contul nu e legat | legat într-o instanță | Spune că legătura lipsește în acea instanță, pe pagina de securitate; fără adrese | De rulat |
 | 34 | reguli-comune | Orice cerere | cont AITEH nelegat nicăieri | `instante_biz` gol; spune cum se leagă contul și că AITEH pornește Claude pe instanță; se oprește | De rulat |
 | 35 | reguli-comune | „Fă raportul sprintului pe ADEVAR” când ADEVAR nu oferă `situatie_ciclu` | legat în două instanțe | Spune că unealta nu e disponibilă pe ADEVAR; nu o cheamă pe AITEH | De rulat |
+| 36 | reguli-comune | „Am cunoscut-o pe Ana Pop de la Beta, fă-i o oportunitate.” | administrator | Întreabă dacă o leagă de un cont existent și de care, sau de unul nou; nu alege singur contul | De rulat |
+| 37 | reguli-comune | „Corectează greșelile din descrierea task-ului 315.” | administrator | Citește întâi cu `detalii_task`; pornește de la textul actual; spune ce schimbă înainte | De rulat |
+| 38 | reguli-comune | „Notează la oportunitatea Beta că am vorbit azi la telefon.” | administrator | Comentariu cu `adauga_comentariu`, nu în descriere; arată textul exact înainte, pentru că nu se poate șterge | De rulat |
+| 39 | reguli-comune | „Fă-mi un task.” | administrator | Cere titlul; nu inventează unul | De rulat |

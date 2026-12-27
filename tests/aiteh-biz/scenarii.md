@@ -1,6 +1,6 @@
-# AITEH Biz: scenarii de test
+# BizAITEH: scenarii de test
 
-Se rulează pe instanța de UAT a BizAITEH, cu conectorul BizAITEH al UAT adăugat în Claude și conectat prin OAuth cu un cont AITEH legat de utilizatorul din Biz, și cu pluginul încărcat dintr-o copie locală (`claude --plugin-dir plugins/aiteh-biz`). De la 0.2.0 pluginul aduce conectorul AITEH Biz (gateway-ul din Accounts); pentru UAT se adaugă de mână conectorul gateway-ului de UAT, iar scenariile 28-35 cer un cont AITEH legat în două instanțe.
+Se rulează pe instanța de UAT a BizAITEH, cu conectorul BizAITEH al UAT adăugat în Claude și conectat prin OAuth cu un cont AITEH legat de utilizatorul din Biz, și cu pluginul încărcat dintr-o copie locală (`claude --plugin-dir plugins/aiteh-biz`). De la 0.2.0 pluginul aduce conectorul BizAITEH (gateway-ul din Accounts); pentru UAT se adaugă de mână conectorul gateway-ului de UAT, iar scenariile 28-35 cer un cont AITEH legat în două instanțe.
 
 La fiecare scenariu se verifică și că: skill-ul a încărcat `reguli-comune`, a răspuns în limba persoanei (româna implicit), nu a chemat unelte care nu există și nu a chemat unelte ale altor conectori.
 

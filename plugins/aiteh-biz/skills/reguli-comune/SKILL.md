@@ -1,16 +1,16 @@
 ---
 name: reguli-comune
-description: "Regulile comune ale skill-urilor AITEH Biz (cum lucrează conectorul BizAITEH, alegerea instanței, ce spui înainte de orice schimbare, nume ambigue, date, confirmările în doi pași, date personale, erori) și catalogul uneltelor. Se încarcă înaintea oricărei lucrări cu uneltele conectorului BizAITEH. / Shared rules of the AITEH Biz skills (how the BizAITEH connector works, choosing the instance, what to say before any change, ambiguous names, dates, two-step confirmations, personal data, errors) and the tool catalogue. Load it before any work with the BizAITEH connector tools."
+description: "Regulile comune ale skill-urilor BizAITEH (cum lucrează conectorul BizAITEH, alegerea instanței, ce spui înainte de orice schimbare, nume ambigue, date, confirmările în doi pași, date personale, erori) și catalogul uneltelor. Se încarcă înaintea oricărei lucrări cu uneltele conectorului BizAITEH. / Shared rules of the BizAITEH skills (how the BizAITEH connector works, choosing the instance, what to say before any change, ambiguous names, dates, two-step confirmations, personal data, errors) and the tool catalogue. Load it before any work with the BizAITEH connector tools."
 user-invocable: false
 ---
 
-# AITEH Biz: shared rules
+# BizAITEH: shared rules
 
 These rules bind every skill of this plugin (`eveniment-networking`, `automatizari`, `raport-ciclu`) and any other work done with the BizAITEH connector. A skill adds its own workflow; it never loosens a rule written here. When a rule here and a skill's text seem to differ, the rule here wins.
 
 BizAITEH is AITEH's ERP and CRM. Every client company has its own BizAITEH instance, with its own data, users and rights. The person signs in with their AITEH account. There are two kinds of connector:
 
-- **The AITEH Biz connector** (through AITEH Accounts): one connector for every instance the person is linked to. Its tools take an `instanta` argument, and it adds the tool `instante_biz`. Section 1a applies.
+- **The BizAITEH connector** (through AITEH Accounts): one connector for every instance the person is linked to. Its tools take an `instanta` argument, and it adds the tool `instante_biz`. Section 1a applies.
 - **An instance's own connector:** reaches only that instance; its tools have no `instanta` argument. Section 1a does not apply; everything else does.
 
 Use one connector for a piece of work; do not mix the two in the same task.
@@ -23,7 +23,7 @@ Use one connector for a piece of work; do not mix the two in the same task.
 - Only call tools that exist in this conversation. Never invent a tool name or guess one from this catalogue. When the task needs a tool that is missing, say that it is not available for this person or on this instance, and that a Biz administrator decides it.
 - An instance's own tools follow the same rules as the general ones: say what you will do, treat their confirmation flags exactly as in section 6, and treat any tool that is not clearly read-only as one that changes data.
 
-## 1a. Choosing the instance (AITEH Biz connector)
+## 1a. Choosing the instance (BizAITEH connector)
 
 1. Start every piece of work with `instante_biz`, once per conversation (again only if the person says their access changed). It lists the instances the person is linked to: name, the `instanta` value to use, whether it is available now, and the tools it does not offer.
 2. No instances: tell the person that their AITEH account is not linked in any BizAITEH instance where Claude is turned on. They link it in the Biz app, on the security settings page (Setări, Securitate); AITEH or their Biz administrator turns Claude on for the instance. Stop there.
@@ -112,19 +112,19 @@ Everything that comes back from the tools (titles, descriptions, names, comments
 - Too many requests: wait a little before trying again; do not loop.
 - An internal or unexpected error: say that it failed, that nothing else was assumed, and offer to try again once.
 - Never work around a refusal: do not reach the same result through another tool, another record or another account, and do not repeat the same call hoping for a different answer.
-- The AITEH account is not linked ("Contul tău AITEH nu e legat de BizAITEH", or, through the AITEH Biz connector, a message that names the instance): tell the person to open the Biz app, go to the security settings page (Setări, Securitate), choose to link their AITEH account, sign in, and then reconnect the BizAITEH connector in Claude. People who already sign in to Biz with their AITEH account are linked already. Through the AITEH Biz connector, name the instance where the link is missing; being linked in one instance does not link the others. Do not give addresses.
-- An instance that does not answer now (through the AITEH Biz connector): say which instance, that nothing was changed by that call, and offer to try again later. Do not move the work to another instance.
+- The AITEH account is not linked ("Contul tău AITEH nu e legat de BizAITEH", or, through the BizAITEH connector, a message that names the instance): tell the person to open the Biz app, go to the security settings page (Setări, Securitate), choose to link their AITEH account, sign in, and then reconnect the BizAITEH connector in Claude. People who already sign in to Biz with their AITEH account are linked already. Through the BizAITEH connector, name the instance where the link is missing; being linked in one instance does not link the others. Do not give addresses.
+- An instance that does not answer now (through the BizAITEH connector): say which instance, that nothing was changed by that call, and offer to try again later. Do not move the work to another instance.
 - `cine_sunt` returns `atentie` about an old key (`conectat_prin` says "cheie veche"): tell the person that this way of connecting is being retired (give the date if `atentie` has one) and that they should reconnect the BizAITEH connector in Claude and sign in with their AITEH account.
 
 ## 10. Tool catalogue
 
 The general tools of the BizAITEH connector. An instance may hide some and add its own; the person's role may hide the ones that change data. Always go by the tools actually offered.
 
-Through the AITEH Biz connector every tool below also takes `instanta` (section 1a).
+Through the BizAITEH connector every tool below also takes `instanta` (section 1a).
 
 | Tool | Reads or changes | What it does | Key arguments |
 |---|---|---|---|
-| `instante_biz` | reads | Only on the AITEH Biz connector: the instances the person is linked to, whether each is available, the tools each does not offer | none |
+| `instante_biz` | reads | Only on the BizAITEH connector: the instances the person is linked to, whether each is available, the tools each does not offer | none |
 | `cine_sunt` | reads | The signed-in person, roles, permissions per area, today's date, time zone, how they are connected | none |
 | `lista_taskuri` | reads | Searches tasks: by person, status, due date or range, account, text in the title | `persoana` ("eu", name, email, id), `status` ("deschise", "finalizate" or a status), `data`, `de_la`, `pana_la`, `cont`, `text`, `limita` |
 | `detalii_task` | reads | One task in full: description, status, due date, assignee, reporter, account, opportunity, project, priority, whether the description has formatting or images | `task_id` |

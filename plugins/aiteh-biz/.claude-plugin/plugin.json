@@ -9,6 +9,7 @@
   "homepage": "https://www.aitehglobal.com",
   "repository": "https://github.com/AITEH-Global/AITEH-Social-Plugin",
   "privacyPolicyUrl": "https://aiteh.net/biz-connector/privacy-policy",
+  "termsOfServiceUrl": "https://aiteh.net/biz-connector/terms-and-conditions",
   "documentationUrl": "https://aiteh.net/biz-connector",
   "supportUrl": "https://www.aitehglobal.com/en/contact",
   "icon": ".claude-plugin/icon.png",

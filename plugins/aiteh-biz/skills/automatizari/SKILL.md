@@ -22,7 +22,7 @@ If the changing tools are missing, the person's role cannot create or edit autom
 
 - The automations these tools create have one trigger: a tag is added to an opportunity (from the Biz app, from Claude or from a form). Then the opportunity's person receives an email, an SMS or both.
 - Channels today: email and SMS. Other channels may appear later. The preview the tool returns is the truth about which channels exist and how each one is sent; describe only what it says.
-- Email leaves from the instance's sending address. Replies go to the sender (Reply-To): by default the person who creates the automation (`expeditor: "eu"`), or the responsible person of each opportunity (`expeditor: "responsabilul_oportunitatii"`). Ask which one when it is not obvious; for a personal follow-up after a meeting, the person who met them is usually right.
+- Email leaves from the instance's own email sender. Replies go to the sender (Reply-To): by default the person who creates the automation (`expeditor: "eu"`), or the responsible person of each opportunity (`expeditor: "responsabilul_oportunitatii"`). Ask which one when it is not obvious; for a personal follow-up after a meeting, the person who met them is usually right.
 - SMS leaves from the instance's SMS number.
 - Email can wait before it leaves: `intarziere_ore` (0 to 720 hours; empty = at once). SMS leaves at once.
 - Each opportunity receives each message once. Removing the tag and adding it again does not send a message that already went out. A message that failed (for example SMS not available) is tried again the next time the tag is added.
@@ -57,17 +57,13 @@ Email: a clear, personal subject (variables work there too), a short body, the s
 
 ## Variables
 
-Only these variables work; any other renders empty (or its fallback) and the preview warns that the variable does not exist ("variabila ... nu există"):
+The texts can hold variables in double curly braces: the first name, last name or full name of the person who receives the message, the opportunity's name, the account's name, the responsible person of the opportunity and the tag that started the automation. The exact names are in the description of `creeaza_automatizare`; use only those. Any other renders empty (or its fallback) and the preview warns that the variable does not exist ("variabila ... nu există").
 
-- `{{contact.first_name}}`, `{{contact.last_name}}`, `{{contact.full_name}}`, `{{contact.email}}`, `{{contact.phone}}`: the person who receives the message;
-- `{{opportunity.name}}`: the opportunity's name;
-- `{{account.name}}`: the account (company);
-- `{{owner.first_name}}`, `{{owner.last_name}}`, `{{owner.full_name}}`, `{{owner.email}}`: the responsible person of each opportunity at the moment the message is sent (whoever created it from Claude, unless changed). This may be someone other than the Reply-To person; the preview says so when a text uses these variables and shows an example owner;
-- `{{tag_name}}`: the tag that started the automation.
+The responsible person of each opportunity is whoever owns it at the moment the message is sent (whoever created it from Claude, unless changed). This may be someone other than the Reply-To person; the preview says so when a text uses these variables and shows an example.
 
-Every variable accepts a fallback after a vertical bar, used when the value is missing. For example `{{contact.first_name|acolo}}` gives "Bună Andrei" when the first name is known and "Bună acolo" when it is not. Always give a fallback to the first name in a greeting.
+Every variable accepts a fallback after a vertical bar, used when the value is missing, as the example in the tool's description shows: the greeting reads "Bună Andrei" when the first name is known and "Bună acolo" when it is not. Always give a fallback to the first name in a greeting.
 
-Signing with `{{owner.first_name}}` works when the opportunities are created by the person who signs. When others create them too, write the sender's name as plain text instead.
+Signing with the responsible person's first name works when the opportunities are created by the person who signs. When others create them too, write the sender's name as plain text instead.
 
 When the preview warns about a variable, fix the text and show a new preview. Never leave a warning unexplained.
 

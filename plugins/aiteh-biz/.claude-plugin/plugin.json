@@ -1,7 +1,7 @@
 {
   "name": "aiteh-biz",
   "displayName": "BizAITEH",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Teaches Claude to work correctly with your BizAITEH instance (AITEH's ERP and CRM): accounts, opportunities, projects, tasks, sprints, tags and automated follow-up messages, a networking event end to end and client reports for a sprint or a maintenance month. It brings the BizAITEH connector, one connection through your AITEH account to every BizAITEH instance you are linked to, and works with your Biz permissions in each, and changes nothing without telling you first. / Îl învață pe Claude să lucreze corect cu instanțele tale BizAITEH, printr-un singur conector legat de contul tău AITEH: conturi, oportunități, proiecte, task-uri, sprinturi, etichete și mesaje automate, un eveniment de networking de la cap la coadă și rapoartele pentru client.",
   "author": {
     "name": "AITEH"

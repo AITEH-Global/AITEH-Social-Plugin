@@ -1,6 +1,6 @@
 # Pluginurile AITEH pentru Claude: reguli de lucru
 
-Repo-ul ține marketplace-ul `aiteh-plugins` și pluginurile `aiteh-social`, `aiteh-wordpress` și `aiteh-biz`. Notele de mai jos sunt pentru oricine (om sau Claude) schimbă ceva aici.
+Repo-ul ține marketplace-ul `aiteh-plugins` și pluginurile `aiteh-social`, `aiteh-wordpress`, `aiteh-biz` și `aiteh-reach`. Notele de mai jos sunt pentru oricine (om sau Claude) schimbă ceva aici.
 
 ## Ramuri
 
@@ -87,6 +87,13 @@ Modelul de README care a trecut e cel de la `aiteh-social`: ce face, cerințe, c
 - Același tipar ca `aiteh-wordpress`: `skills/reguli-comune` (regulile și catalogul uneltelor conectorului, secțiunea 10), plus `eveniment-networking`, `automatizari`, `raport-ciclu`, fiecare cu „Step 0”.
 - Sursa adevărului pentru unelte e codul conectorului din Biz (`app/Domains/Mcp/`); o unealtă nouă = un rând nou în catalog. Uneltele proprii ale unei instanțe nu se numesc în plugin.
 - Scenariile de test: `tests/aiteh-biz/scenarii.md`.
+
+## aiteh-reach: cum e construit
+
+- Conectorul e `https://accounts.aitehglobal.com/mcp/reach`, din AITEH Accounts; uneltele lui sunt sursa adevărului (`docs/reach-api.md` în repo-ul Accounts).
+- Pagina AITEH Reach din Accounts dă același plugin ca zip, cu adresa mediului ei. După fiecare versiune nouă de aici, în Accounts se rulează `npx tsx scripts/reach-plugin-files.ts <acest repo>`.
+- Folosește WhatsApp Web, neoficial. La trimiterea spre director, bifa „API proprii sau pe care ai voie să le folosești” trebuie răspunsă cinstit; nu ascunde legătura neoficială.
+- Paginile din manifest (politica, termenii, documentația) trebuie să fie publicate înainte de trimitere.
 
 ## Starea trimiterilor AITEH (24.12.2026)
 

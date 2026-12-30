@@ -10,6 +10,8 @@ Marketplace-ul mai conține pluginul **`aiteh-wordpress`**: patru agenți (redac
 
 Și pluginul **`aiteh-biz`**: skill-uri care îl învață pe Claude să folosească corect conectorul BizAITEH (ERP-ul și CRM-ul AITEH): regulile comune și catalogul uneltelor, evenimentul de networking (etichetă, mesaj automat, oportunități), mesajele automate pe email și SMS și raportul unui ciclu. Nu aduce conector: fiecare instanță BizAITEH are adresa ei, deci omul adaugă în Claude conectorul BizAITEH al instanței lui și se conectează cu contul AITEH (legat în Biz, la Setări, Securitate). Descrierea e în `plugins/aiteh-biz/README.md`, scenariile de test în `tests/aiteh-biz/scenarii.md`; numele de instalare e `aiteh-biz@aiteh-plugins`.
 
+Și pluginul **`aiteh-reach`**: două skill-uri pentru AITEH Reach, trimiterea mesajelor pe WhatsApp clienților proprii, de pe numărul propriu (cu previzualizare și confirmare), și citirea conversațiilor pe care omul i le deschide lui Claude. Aduce conectorul AITEH Reach, prin contul AITEH, și cere un abonament AITEH Reach (pe bază de invitație). Folosește WhatsApp Web, neoficial. Descrierea e în `plugins/aiteh-reach/README.md`; numele de instalare e `aiteh-reach@aiteh-plugins`.
+
 ## Ce face
 
 | Skill                    | Ce face                                                                                                                                                                                                        | Unelte MCP folosite                                                                                                                                                                                                                                                                           |

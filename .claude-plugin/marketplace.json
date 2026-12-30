@@ -19,6 +19,11 @@
       "name": "aiteh-biz",
       "source": "./plugins/aiteh-biz",
       "description": "Îl învață pe Claude să folosească corect conectorul BizAITEH (ERP-ul și CRM-ul AITEH): reguli comune, eveniment de networking cu etichetă și mesaj automat, mesaje automate pe email și SMS, raportul unui sprint sau al unei luni de mentenanță."
+    },
+    {
+      "name": "aiteh-reach",
+      "source": "./plugins/aiteh-reach",
+      "description": "Trimite mesaje pe WhatsApp clienților tăi, de pe numărul tău, prin conectorul AITEH Reach, și citește conversațiile doar dacă îi dai voie. Nimic nu pleacă fără confirmarea ta. Folosește WhatsApp Web, fără legătură cu WhatsApp sau Meta."
     }
   ]
 }

@@ -1,0 +1,22 @@
+{
+  "name": "aiteh-reach",
+  "displayName": "AITEH Reach",
+  "version": "0.2.1",
+  "description": "Send WhatsApp messages to your own customers from your own number through AITEH Reach, and read your conversations if you allow it. Nothing is sent without your confirmation. Works through WhatsApp Web; not affiliated with WhatsApp or Meta. / Trimite mesaje pe WhatsApp clienților tăi de pe numărul tău. Nimic nu pleacă fără confirmarea ta. Folosește WhatsApp Web; fără legătură cu WhatsApp sau Meta.",
+  "author": {
+    "name": "AITEH"
+  },
+  "homepage": "https://www.aitehglobal.com",
+  "license": "Proprietary",
+  "repository": "https://github.com/AITEH-Global/AITEH-Social-Plugin",
+  "privacyPolicyUrl": "https://aiteh.net/reach-connector/privacy-policy",
+  "termsOfServiceUrl": "https://aiteh.net/reach-connector/terms-and-conditions",
+  "documentationUrl": "https://aiteh.net/reach-connector",
+  "supportUrl": "https://www.aitehglobal.com/en/contact",
+  "icon": ".claude-plugin/icon.png",
+  "keywords": [
+    "whatsapp",
+    "messages",
+    "customers"
+  ]
+}

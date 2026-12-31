@@ -10,6 +10,7 @@ AITEH Reach works through WhatsApp Web, as a device linked to your number. It is
 
 | Skill | What it does | Does it send or change anything? |
 | --- | --- | --- |
+| Start with AITEH Reach (`incepe-cu-reach`) | Checks that everything is ready, names the one missing step, shows what you can ask for. | No |
 | Send on WhatsApp (`trimite-pe-whatsapp`) | Chooses who receives, helps with the text, shows the preview, sends, reports the status, pauses, continues or stops. Manages lists and contacts. | Yes; a send starts only after your yes |
 | WhatsApp conversations (`conversatii-whatsapp`) | Who wrote and when, whom you have not answered, a short summary of a conversation or a group. | No, it only reads |
 
@@ -22,7 +23,7 @@ AITEH Reach works through WhatsApp Web, as a device linked to your number. It is
 
 ## Messages of other people
 
-If you choose to keep conversations, you also choose what Claude may read: nothing (the starting point), only the conversations you open, or all that are not hidden. When you open a conversation to Claude, the messages in it, including those written by other people, their names and group names, pass through Claude. Of a received file Claude gets only its kind and caption. You are responsible for having the right to use them this way.
+If you choose to keep conversations, you also choose what Claude may read: nothing (the starting point), only the conversations you allow one by one, or all that are not hidden. A conversation you did not allow does not exist for Claude, not even its name. When you allow Claude a conversation, the messages in it, including those written by other people, their names and group names, pass through Claude. Of a received file Claude gets only its kind and caption. You are responsible for having the right to use them this way.
 
 ## What the plugin runs, sends and fetches
 
@@ -35,7 +36,9 @@ If you choose to keep conversations, you also choose what Claude may read: nothi
 
 ## Example requests
 
+- "Help me with AITEH Reach."
 - "I want to send my customers a holiday greeting."
+- "Write to Ana that we meet tomorrow at 10."
 - "Attach the offer as a PDF and send it on Friday at 10."
 - "What is the status? Who did not get it?"
 - "Pause." "Continue." "Stop."
@@ -52,4 +55,4 @@ If you choose to keep conversations, you also choose what Claude may read: nothi
 
 ## Pe scurt, în română
 
-Trimiți mesaje pe WhatsApp clienților tăi, de pe numărul tău, spunându-i lui Claude cui și ce. Nimic nu pleacă fără confirmarea ta. Ai nevoie de un cont AITEH cu abonamentul AITEH Reach (pe bază de invitație) și de numărul tău legat în cont. Serviciul folosește WhatsApp Web, nu este afiliat sau aprobat de WhatsApp ori Meta, iar WhatsApp poate restricționa sau bloca numărul. Dacă păstrezi conversațiile și îi deschizi una lui Claude, mesajele din ea, inclusiv ce au scris alți oameni, trec prin Claude. Claude nu răspunde singur niciodată. Pluginul vorbește doar cu conectorul AITEH Reach și nu rulează programe pe calculatorul tău.
+Trimiți mesaje pe WhatsApp clienților tăi, de pe numărul tău, spunându-i lui Claude cui și ce. Nimic nu pleacă fără confirmarea ta. Ai nevoie de un cont AITEH cu abonamentul AITEH Reach (pe bază de invitație) și de numărul tău legat în cont. Serviciul folosește WhatsApp Web, nu este afiliat sau aprobat de WhatsApp ori Meta, iar WhatsApp poate restricționa sau bloca numărul. Claude nu vede nicio conversație până nu îi dai voie la ea. Dacă îi dai voie la una, mesajele din ea, inclusiv ce au scris alți oameni, trec prin Claude. Claude nu răspunde singur niciodată. Pluginul vorbește doar cu conectorul AITEH Reach și nu rulează programe pe calculatorul tău.

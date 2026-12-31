@@ -22,9 +22,40 @@ import subprocess
 import sys
 import tempfile
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-ASSETS = os.path.normpath(os.path.join(HERE, "..", "assets"))
-DEFAULT_FONT = os.path.join(ASSETS, "fonts", "Montserrat-Bold.ttf")
+# Fontul de rezervă, când profilul brandului nu are fonturi: un font de sistem cu diacritice românești.
+# Pluginul nu aduce fonturi proprii. Se ia primul fișier găsit din listă.
+_WINDOWS_FONTS = os.path.join(os.environ.get("WINDIR", "C:/Windows"), "Fonts")
+SYSTEM_FONTS = {
+    "bold": [
+        "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
+        "/Library/Fonts/Arial Bold.ttf",
+        os.path.join(_WINDOWS_FONTS, "arialbd.ttf"),
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        "/usr/share/fonts/liberation-sans/LiberationSans-Bold.ttf",
+    ],
+    "regular": [
+        "/System/Library/Fonts/Supplemental/Arial.ttf",
+        "/Library/Fonts/Arial.ttf",
+        os.path.join(_WINDOWS_FONTS, "arial.ttf"),
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/TTF/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+        "/usr/share/fonts/liberation-sans/LiberationSans-Regular.ttf",
+    ],
+}
+
+
+def system_font(weight):
+    """Calea primului font de sistem găsit pentru greutatea cerută, sau None."""
+    return next((p for p in SYSTEM_FONTS[weight] if os.path.isfile(p)), None)
+
+
+NO_SYSTEM_FONT = ("Nu am găsit pe acest calculator un font de rezervă (Arial, DejaVu Sans sau Liberation Sans). "
+                  "Pune fonturile brandului în profil sau dă în stil calea unui font.")
 W, H, FPS = 1080, 1920, 30
 
 # Valorile implicite ale agentului (nu ale unui brand): cum se montează când planul nu spune altceva.
@@ -122,7 +153,9 @@ def load_style(raw):
     text = hex_to_rgb(colors["text"]) if colors.get("text") else None
 
     fonts = raw.get("fonts") or {}
-    heading_font = fonts.get("heading") or DEFAULT_FONT
+    heading_font = fonts.get("heading") or system_font("bold")
+    if not heading_font:
+        raise StyleError(NO_SYSTEM_FONT)
     if not os.path.isfile(heading_font):
         raise StyleError(f"Fontul „{heading_font}” nu există.")
 

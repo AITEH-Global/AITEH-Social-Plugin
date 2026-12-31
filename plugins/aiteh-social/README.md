@@ -32,7 +32,7 @@ The social media agents of the AITEH Social app, inside Claude. They work from t
 
 ## Fonts
 
-The default fonts are Montserrat (SIL Open Font License 1.1, see the OFL file next to the fonts), used only when the brand profile has no fonts of its own.
+The plugin ships no fonts. Clips and carousels use the brand's fonts from the profile; without them, a font already on the computer (Arial, DejaVu Sans or Liberation Sans).
 
 ## Privacy, license, contact
 

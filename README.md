@@ -48,8 +48,8 @@ plugins/aiteh-social/
   .mcp.json                            conectorul AITEH Social (HTTP, adresă fixă)
   README.md                            descrierea din directorul Anthropic, cu tot ce rulează, trimite și descarcă pluginul
   LICENSE                              licența proprietară (fonturile rămân sub OFL)
-  skills/social-media-video/           SKILL.md, scripts/assemble_video.py, assets/fonts/ (Montserrat, OFL)
-  skills/social-media-carusel/         SKILL.md, scripts/render_carousel.py, assets/fonts/, examples/
+  skills/social-media-video/           SKILL.md, scripts/assemble_video.py
+  skills/social-media-carusel/         SKILL.md, scripts/render_carousel.py, examples/
   skills/social-media-publicare/       SKILL.md
   skills/social-media-analist/         SKILL.md
   skills/interviu-profil-brand/        SKILL.md
@@ -57,7 +57,7 @@ tests/                                 teste (unittest), nu se livrează clienț
 tools/check_no_brand_values.py         caută valori de brand rămase în plugin
 ```
 
-Fontul standard al agentului e Montserrat (licență SIL Open Font License, `assets/fonts/OFL.txt`), folosit doar când brandul nu are fonturile lui în profil.
+Pluginul nu are fonturi proprii: directorul refuză o actualizare care adaugă imagini sau fonturi față de versiunea publicată (refuzul lui 0.2.16, 31.12.2026). Când brandul nu are fonturile lui în profil, scripturile folosesc un font de sistem cu diacritice (Arial, DejaVu Sans sau Liberation Sans).
 
 ## Cerințe pe calculatorul clientului
 
@@ -137,7 +137,11 @@ python3 tools/check_no_brand_values.py
 
 ## Schimbări
 
-### 0.2.16
+### 0.2.17
+
+- Fără fonturile Montserrat: 0.2.16 a fost refuzată pentru că adăuga fonturi (într-o actualizare, imaginile și fonturile rămân ca în versiunea publicată). Fără fonturile brandului în profil, scripturile folosesc un font de sistem cu diacritice (Arial, DejaVu Sans sau Liberation Sans) și se opresc cu un mesaj clar dacă nu găsesc niciunul.
+
+### 0.2.16 (refuzată: adăuga fonturi)
 
 - Agenții video și carusel revin (AITEH e organizație „Verified” din 31.12.2026), din `main-backup-2026-12-24`, potriviți cu regulile directorului: fără comenzi, variabile sau exemple de comenzi în text, rularea scripturilor descrisă în cuvinte, fișierele aduse din linkurile aplicației fără exemple de comenzi.
 - Subtitrările automate folosesc faster-whisper doar dacă e deja pe calculator; altfel Claude îl propune omului și îl instalează doar cu acordul lui explicit, sau folosește textul ori SRT-ul primit. Pluginul nu instalează nimic.

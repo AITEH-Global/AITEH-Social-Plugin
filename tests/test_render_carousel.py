@@ -44,9 +44,12 @@ class CarouselStyleTests(unittest.TestCase):
         with self.assertRaises(rc.StyleError):
             rc.validate_spec({"slides": [{"type": "coperta"}]})
 
-    def test_default_fonts_have_romanian_diacritics(self):
+    def test_fallback_system_fonts_have_romanian_diacritics(self):
         from PIL import ImageFont
-        for path in rc.DEFAULT_FONTS.values():
+        found = [p for w in ("bold", "regular") for p in rc.SYSTEM_FONTS[w] if os.path.isfile(p)]
+        if not found:
+            self.skipTest("niciun font de rezervă pe acest calculator")
+        for path in found:
             f = ImageFont.truetype(path, 40)
             # un glif lipsă e desenat ca dreptunghiul .notdef, același pentru orice caracter lipsă
             notdef = f.getmask("￿").getbbox()
@@ -88,10 +91,16 @@ class CarouselRenderTests(unittest.TestCase):
 
     def test_brand_fonts_are_used_when_given(self):
         font = os.path.join(self.tmp, "Brand-Heading.ttf")
-        shutil.copy(rc.DEFAULT_FONTS["body"], font)
+        shutil.copy(rc.system_font("regular"), font)
         style = rc.load_style({"colors": {"primary": "#112233", "accent": "#FF8800"}, "fonts": {"heading": font}})
         self.assertEqual(style["fonts"]["heading"], font)
-        self.assertEqual(style["fonts"]["body"], rc.DEFAULT_FONTS["body"])
+        self.assertEqual(style["fonts"]["body"], rc.system_font("regular"))
+
+    def test_without_brand_fonts_or_system_font_the_style_is_refused(self):
+        from unittest import mock
+        with mock.patch.object(rc, "system_font", return_value=None):
+            with self.assertRaises(rc.StyleError):
+                rc.load_style({"colors": {"primary": "#112233", "accent": "#FF8800"}})
 
 
 if __name__ == "__main__":

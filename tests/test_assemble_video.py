@@ -49,12 +49,12 @@ class StyleTests(unittest.TestCase):
         self.assertEqual(av.load_style(DARK_BRAND)["band_text"], av.WHITE)
         self.assertEqual(av.load_style(LIGHT_BRAND)["band_text"], av.BLACK)
 
-    def test_default_font_is_the_agent_font_and_brand_font_is_used_when_given(self):
-        self.assertEqual(av.load_style(DARK_BRAND)["heading_font"], av.DEFAULT_FONT)
+    def test_default_font_is_a_system_font_and_brand_font_is_used_when_given(self):
+        self.assertEqual(av.load_style(DARK_BRAND)["heading_font"], av.system_font("bold"))
         tmp = tempfile.mkdtemp()
         try:
             font = os.path.join(tmp, "Brand-Heavy.ttf")
-            shutil.copy(av.DEFAULT_FONT, font)
+            shutil.copy(av.system_font("bold"), font)
             style = av.load_style(dict(DARK_BRAND, fonts={"heading": font}))
             self.assertEqual(style["heading_font"], font)
         finally:
@@ -140,7 +140,7 @@ class AssTests(unittest.TestCase):
         ass, _ = av.build_ass(plan, [(0.0, 10.0)], 10.0, style)
         self.assertIn(av.ass_color((0x11, 0x22, 0x33)), ass)  # banda: primary
         self.assertIn(av.ass_color((0xFF, 0x88, 0x00)), ass)  # cuvântul cheie și CTA: accent
-        self.assertIn("Style: Hook,Montserrat,", ass)
+        self.assertIn(f"Style: Hook,{av.font_family(av.system_font('bold'))},", ass)
 
     def test_ass_changes_with_another_brand(self):
         a, _ = av.build_ass(av.resolve_plan({}, av.load_style(DARK_BRAND)), [(0.0, 5.0)], 5.0,

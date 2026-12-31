@@ -1,6 +1,6 @@
 # AITEH Social: pluginul pentru Claude
 
-> **Din 24.12.2026, `main` are conținutul ramurii `director-fara-scripturi`**, varianta trimisă în directorul de pluginuri Anthropic cât timp organizația AITEH nu e „Verified”: directorul primește atunci doar text și imagini, deci aici lipsesc agenții video și carusel (cu scripturile Python și fonturile lor), testele lor și `tools/`. Varianta completă, cum era `main` înainte, e păstrată pe ramura `main-backup-2026-12-24`.
+> **Din 31.12.2026 organizația AITEH e „Verified” în directorul Anthropic.** Între 24.12 și 31.12, `main` a avut varianta fără scripturi (ramura `director-fara-scripturi`); de la `aiteh-social` 0.2.16 agenții video și carusel, cu scripturile, fonturile, testele lor și `tools/`, sunt din nou pe `main`. Varianta veche e păstrată pe ramura `main-backup-2026-12-24`.
 
 Marketplace-ul de pluginuri AITEH și pluginul **`aiteh-social`**: agenții de social media ai aplicației AITEH Social, care lucrează în Claude-ul clientului, pe abonamentul lui, și vorbesc cu aplicația prin conectorul ei MCP.
 
@@ -48,14 +48,22 @@ plugins/aiteh-social/
   .mcp.json                            conectorul AITEH Social (HTTP, adresă fixă)
   README.md                            descrierea din directorul Anthropic, cu tot ce rulează, trimite și descarcă pluginul
   LICENSE                              licența proprietară (fonturile rămân sub OFL)
+  skills/social-media-video/           SKILL.md, scripts/assemble_video.py, assets/fonts/ (Montserrat, OFL)
+  skills/social-media-carusel/         SKILL.md, scripts/render_carousel.py, assets/fonts/, examples/
   skills/social-media-publicare/       SKILL.md
   skills/social-media-analist/         SKILL.md
   skills/interviu-profil-brand/        SKILL.md
+tests/                                 teste (unittest), nu se livrează clienților
+tools/check_no_brand_values.py         caută valori de brand rămase în plugin
 ```
+
+Fontul standard al agentului e Montserrat (licență SIL Open Font License, `assets/fonts/OFL.txt`), folosit doar când brandul nu are fonturile lui în profil.
 
 ## Cerințe pe calculatorul clientului
 
 - Conectorul AITEH Social și un cont în aplicație (permisiunile din aplicație se aplică și în Claude).
+- Pentru video: Python 3, ffmpeg cu libass; Pillow recomandat. Opțional, pentru subtitrări automate: faster-whisper (pluginul nu-l instalează; Claude îl propune omului). Atenție: ffmpeg de la Homebrew nu mai are libass, deci pe Mac e nevoie de o versiune de ffmpeg construită cu libass.
+- Pentru carusele: Python 3 și Pillow.
 
 ## Instalare
 
@@ -104,7 +112,16 @@ Skill-urile numesc uneltele după numele lor (`get_brand_profile`, `schedule_pos
 
 ## Teste
 
-Testele (`tests/`) și verificarea valorilor de brand (`tools/check_no_brand_values.py`) sunt pe `main`; pe această ramură nu există, pentru că directorul nu primește fișiere Python de la o organizație neverificată.
+```bash
+python3 -m unittest discover -s tests -v
+python3 tools/check_no_brand_values.py
+```
+
+- `tests/test_assemble_video.py`: stilul brandului e obligatoriu și validat, culorile și fontul din ASS vin din stil, stilul tăieturilor din profil, verificarea de la pornire (ffmpeg lipsă sau fără libass dă un mesaj clar), plus un montaj real pe un clip sintetic (sărit fără ffmpeg cu libass).
+- `tests/test_render_carousel.py`: fundalul, logo-ul și fonturile vin din stil, alt brand dă alt aspect, diacriticele există în fontul standard, specificația incompletă e refuzată.
+- `tests/test_plugin.py`: structura marketplace-ului și a pluginului, frontmatter-ul skill-urilor, doar unelte MCP cunoscute, fișierele din profil și din zonă, fără liniuțe lungi sau medii, fără valori de brand.
+
+`tools/check_no_brand_values.py` caută în plugin coduri de culoare, nume și date ale unui client anume, „AITEH” în afara numelui produsului și orice referire la Metricool. Se rulează înainte de fiecare versiune.
 
 ## Cum se publică o versiune nouă
 
@@ -119,6 +136,13 @@ Testele (`tests/`) și verificarea valorilor de brand (`tools/check_no_brand_val
 - Profilul brandului nu ține de plugin: o schimbare de culori, logo sau ton se face în aplicație și se vede de la următoarea rulare a unui agent, fără versiune nouă.
 
 ## Schimbări
+
+### 0.2.16
+
+- Agenții video și carusel revin (AITEH e organizație „Verified” din 31.12.2026), din `main-backup-2026-12-24`, potriviți cu regulile directorului: fără comenzi, variabile sau exemple de comenzi în text, rularea scripturilor descrisă în cuvinte, fișierele aduse din linkurile aplicației fără exemple de comenzi.
+- Subtitrările automate folosesc faster-whisper doar dacă e deja pe calculator; altfel Claude îl propune omului și îl instalează doar cu acordul lui explicit, sau folosește textul ori SRT-ul primit. Pluginul nu instalează nimic.
+- Montajul verifică la pornire că există ffmpeg cu libass și se oprește cu un mesaj clar altfel (ffmpeg de la Homebrew nu mai are libass).
+- Interviul, publicarea și analistul au textul neschimbat față de 0.2.15.
 
 ### 0.2.15 (ramura `director-fara-scripturi`)
 

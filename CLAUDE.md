@@ -5,7 +5,7 @@ Repo-ul ține marketplace-ul `aiteh-plugins` și pluginurile `aiteh-social`, `ai
 ## Ramuri
 
 - `main` e ramura implicită și e **urmărită de directorul Anthropic**: orice commit împins aici e preluat și scanat ca versiune nouă. Nu împinge lucruri neterminate pe `main`.
-- Din 24.12.2026, `main` are varianta fără scripturi (cât timp organizația AITEH nu e „Verified”). Varianta veche, cu agenții video și carusel, e pe `main-backup-2026-12-24`.
+- Din 24.12.2026, `main` a avut varianta fără scripturi, cât timp organizația AITEH nu era „Verified”. AITEH e „Verified” din 31.12.2026; agenții video și carusel revin în `aiteh-social` 0.2.16. Varianta veche e păstrată pe `main-backup-2026-12-24`.
 - La fiecare release se ridică `version` din `plugin.json` al pluginului schimbat.
 - Validarea din portal ține pentru un singur commit: după un push, se apasă din nou Validate.
 
@@ -17,7 +17,9 @@ claude plugin validate . --strict
 ```
 
 - Fără `.DS_Store` sau `Thumbs.db` în repo: blochează trimiterea.
-- Fără cod care rulează pe calculatorul omului, fără `bin/`, fără binare în afară de imagini și fonturi: organizația nu e „Verified”.
+- Cod care rulează pe calculatorul omului doar ca scripturi pe care un skill îi spune lui Claude să le ruleze (scripturile video și carusel). Fără hook-uri, fără `bin/`, fără binare în afară de imagini și fonturi.
+- Pluginul nu instalează nimic: fără instalări de pachete la rulare (directorul le refuză chiar și la organizațiile „Verified”). Un pachet npm sau PyPI ar intra doar fixat pe versiune, cu fișierul de blocare al versiunilor în plugin, și ar trimite pluginul la verificarea unui om.
+- Testele scripturilor: `python3 -m unittest discover -s tests` și `python3 tools/check_no_brand_values.py`. Testele de montaj real se sar fără ffmpeg cu libass (ffmpeg de la Homebrew nu mai are libass).
 - Fără liniuțe lungi sau medii în texte (regula repo-ului).
 
 ## Directorul Anthropic: ce cere

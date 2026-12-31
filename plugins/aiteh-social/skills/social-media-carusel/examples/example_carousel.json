@@ -1,0 +1,13 @@
+{
+ "series_title": "Pe hârtie vs. Cu programare online",
+ "label_a": "Pe hârtie",
+ "label_b": "Cu programare online",
+ "slides": [
+  {"type": "cover", "title": "Câte programări\nai pierdut săptămâna asta?", "subtitle": "4 întrebări pe care și le pune orice salon luni dimineață. Și cum afli răspunsul.", "prompt": "Glisează"},
+  {"type": "comparison", "subject": "Cine vine mâine la 10?", "a": "Cauți în agendă, printre tăieturi și săgeți.", "b": "Vezi ziua de mâine într-un ecran, cu numele și serviciul fiecăruia."},
+  {"type": "comparison", "subject": "Cine a uitat de programare?", "a": "Afli când scaunul e deja gol.", "b": "Clientul primește o amintire cu o zi înainte și confirmă."},
+  {"type": "comparison", "subject": "Ce ore sunt libere joi?", "a": "Suni colega și așteptați amândouă agenda.", "b": "Clientul alege singur ora liberă, de pe telefon."},
+  {"type": "comparison", "subject": "Câți clienți noi ai avut luna asta?", "a": "Numeri de mână la final de lună.", "b": "Vezi cifra pe parcurs și reacționezi la timp."},
+  {"type": "final", "title": "Tu cum îți ții programările?", "cta": "Scrie-ne în comentarii", "subtext": "Salvează postarea pentru luni dimineață."}
+ ]
+}

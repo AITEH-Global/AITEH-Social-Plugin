@@ -5,6 +5,7 @@ Repo-ul ține marketplace-ul `aiteh-plugins` și pluginurile `aiteh-social`, `ai
 ## Ramuri
 
 - `main` e ramura implicită și e **urmărită de directorul Anthropic**: orice commit împins aici e preluat și scanat ca versiune nouă. Nu împinge lucruri neterminate pe `main`.
+- Pentru `aiteh-social`, directorul a urmărit `director-fara-scripturi` până pe 31.12.2026, când a fost trecut pe `main`. Un push făcut înainte de schimbarea ramurii nu e preluat după ea: e nevoie de un push nou (sau de verificarea periodică, cam la 6 ore).
 - Din 24.12.2026, `main` a avut varianta fără scripturi, cât timp organizația AITEH nu era „Verified”. AITEH e „Verified” din 31.12.2026; agenții video și carusel revin în `aiteh-social` 0.2.16. Varianta veche e păstrată pe `main-backup-2026-12-24`.
 - La fiecare release se ridică `version` din `plugin.json` al pluginului schimbat.
 - Validarea din portal ține pentru un singur commit: după un push, se apasă din nou Validate.

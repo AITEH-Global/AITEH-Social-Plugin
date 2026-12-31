@@ -44,7 +44,6 @@ Când profilul e incomplet (`complete: false`), agentul spune ce lipsește, prop
 .claude-plugin/marketplace.json        marketplace-ul „aiteh-plugins”
 plugins/aiteh-social/
   .claude-plugin/plugin.json           manifestul pluginului (numele, versiunea, linkurile)
-  .claude-plugin/icon.png              iconița din directorul Anthropic (1024 px)
   .mcp.json                            conectorul AITEH Social (HTTP, adresă fixă)
   README.md                            descrierea din directorul Anthropic, cu tot ce rulează, trimite și descarcă pluginul
   LICENSE                              licența proprietară (fonturile rămân sub OFL)
@@ -137,7 +136,11 @@ python3 tools/check_no_brand_values.py
 
 ## Schimbări
 
-### 0.2.17
+### 0.2.18
+
+- Pluginul nu mai are nicio imagine: fără iconiță și fără câmpul `icon` în manifest. 0.2.17 a fost refuzată tot pentru „Images or fonts that can't be checked”, deși iconița era neschimbată: regula spune că iconița contează dacă un text din plugin numește un fișier imagine, iar skill-urile și scripturile video și carusel numesc imagini (logo, slide-uri, copertă) și fonturi. Iconița din director vine din pagina pluginului.
+
+### 0.2.17 (refuzată: iconița, cu imagini numite în text)
 
 - Fără fonturile Montserrat: 0.2.16 a fost refuzată pentru că adăuga fonturi (într-o actualizare, imaginile și fonturile rămân ca în versiunea publicată). Fără fonturile brandului în profil, scripturile folosesc un font de sistem cu diacritice (Arial, DejaVu Sans sau Liberation Sans) și se opresc cu un mesaj clar dacă nu găsesc niciunul.
 

@@ -19,7 +19,7 @@ claude plugin validate . --strict
 
 - Fără `.DS_Store` sau `Thumbs.db` în repo: blochează trimiterea.
 - Cod care rulează pe calculatorul omului doar ca scripturi pe care un skill îi spune lui Claude să le ruleze (scripturile video și carusel). Fără hook-uri, fără `bin/`.
-- Imaginile și fonturile rămân exact cele din versiunea publicată (azi doar iconița): o actualizare care adaugă, schimbă sau scoate doar o parte din ele e refuzată (așa a căzut 0.2.16, cu fonturile Montserrat).
+- Imaginile și fonturile rămân exact cele din versiunea publicată, sau se scot toate: o actualizare care adaugă, schimbă sau scoate doar o parte din ele e refuzată (0.2.16, cu fonturile Montserrat). Iconița contează și ea dacă un text din plugin numește un fișier imagine (0.2.17), de aceea de la 0.2.18 `aiteh-social` nu mai are nicio imagine; iconița din director vine din pagina pluginului.
 - Pluginul nu instalează nimic: fără instalări de pachete la rulare (directorul le refuză chiar și la organizațiile „Verified”). Un pachet npm sau PyPI ar intra doar fixat pe versiune, cu fișierul de blocare al versiunilor în plugin, și ar trimite pluginul la verificarea unui om.
 - Testele scripturilor: `python3 -m unittest discover -s tests` și `python3 tools/check_no_brand_values.py`. Testele de montaj real se sar fără ffmpeg cu libass (ffmpeg de la Homebrew nu mai are libass).
 - Fără liniuțe lungi sau medii în texte (regula repo-ului).

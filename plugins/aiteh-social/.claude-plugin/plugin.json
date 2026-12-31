@@ -1,7 +1,7 @@
 {
   "name": "aiteh-social",
   "displayName": "AITEH Social",
-  "version": "0.2.17",
+  "version": "0.2.18",
   "description": "Agenții de social media ai aplicației AITEH Social: video, carusele, publicare și analist, plus interviul care completează profilul brandului. Fiecare agent citește profilul brandului ales prin conectorul AITEH Social și lucrează după el.",
   "author": {
     "name": "AITEH"
@@ -12,7 +12,6 @@
   "documentationUrl": "https://www.aitehglobal.com/en/social-agent/claude-setup-guide",
   "supportUrl": "https://www.aitehglobal.com/en/contact",
   "termsOfServiceUrl": "https://www.aitehglobal.com/en/social-agent/terms-of-use",
-  "icon": ".claude-plugin/icon.png",
   "keywords": [
     "social-media",
     "video",
